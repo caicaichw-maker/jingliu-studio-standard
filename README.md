@@ -14,13 +14,14 @@
 
 **Windows** 安装包已带齐全部运行工具，装好后在顶栏点「模型」填入自己的模型 API 密钥就能用。
 
-### 让 AI 助手帮你安装（豆包 / TRAE / DeepSeek / Cursor / Codex）
+### 使用说明与 AI 助手自助答疑（豆包 / TRAE / DeepSeek / Cursor / Codex）
 
-复制本仓库地址发给支持本机执行的 AI 编程助手（或直接发给豆包 / DeepSeek 获取步骤），说一句：
+- **完整操作说明书 & 常见报错排查**：请先阅读 **[USAGE.md（保姆级使用说明书）](USAGE.md)**（含 API Key 配置、统一制作 JSON v2 模板、角色资产锁脸、剪映草稿导出与常见报错自救）。
+- **让 AI 助手帮你安装或教你使用**：直接复制本仓库地址发给 **豆包 / DeepSeek / TRAE / Cursor / Codex**，说一句：
 
-> 请按 `AGENTS.md` 帮我下载并安装这个 Windows 软件：`https://github.com/caicaichw-maker/jingliu-studio-standard`
+> 请阅读这个项目的 `AGENTS.md` 和 `USAGE.md`，帮我安装或一步步教我使用镜流 Studio Standard：`https://github.com/caicaichw-maker/jingliu-studio-standard`
 
-完整引导规则见根目录 [AGENTS.md](AGENTS.md)。
+> **开源支持边界**：本仓库为免费开源标准版，不提供作者一对一私聊答疑；使用问题请优先查看 [USAGE.md](USAGE.md)、复制仓库地址向豆包/DeepSeek 提问，或在 [Issues](https://github.com/caicaichw-maker/jingliu-studio-standard/issues) 交流。
 
 ## 1.0.0 更新
 
