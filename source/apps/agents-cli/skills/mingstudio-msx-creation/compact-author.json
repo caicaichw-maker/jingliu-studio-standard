@@ -1,0 +1,1 @@
+{"version": 1, "prompt": "references/direct-response.md", "resources": [{"skillKey": "mingstudio-msx-creation", "path": "references/assets.md"}, {"skillKey": "mingstudio-msx-creation", "path": "references/storyboard.md"}], "outputMode": "raw", "responseFormat": "json", "validateOutput": true, "maxCalls": 1, "maxOutputTokens": 32768}

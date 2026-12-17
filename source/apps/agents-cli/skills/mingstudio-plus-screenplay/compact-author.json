@@ -1,0 +1,1 @@
+{"version": 1, "prompt": "references/screenplay.md", "resources": [{"skillKey": "mingstudio-plus-screenplay", "path": "references/direct-response.md"}], "outputMode": "raw", "responseFormat": "text", "maxCalls": 1, "maxOutputTokens": 16384}

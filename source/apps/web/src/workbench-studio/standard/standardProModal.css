@@ -1,13 +1,13 @@
 .jls-pro-modal {
   display: grid;
-  gap: 16px;
+  gap: 12px;
   color: var(--jls-ink);
 }
 .jls-pro-hero {
   position: relative;
   overflow: hidden;
-  padding: 18px 22px;
-  border-radius: 16px;
+  padding: 14px 20px;
+  border-radius: 15px;
   background: linear-gradient(125deg, #4f46e5 0%, #7c3aed 48%, #0ea5e9 100%);
   color: #ffffff;
   box-shadow: 0 10px 28px rgba(99, 102, 241, 0.28);
@@ -77,9 +77,33 @@
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
-  max-height: 410px;
+  max-height: 520px;
   background: #0b0d14;
   object-fit: contain;
+}
+.jls-pro-demo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(14, 165, 233, 0.08));
+  border: 1.5px solid rgba(139, 92, 246, 0.3);
+}
+.jls-pro-demo-footer-text {
+  display: grid;
+  gap: 4px;
+}
+.jls-pro-demo-footer-text strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--jls-ink);
+}
+.jls-pro-demo-footer-text span {
+  font-size: 12px;
+  color: var(--jls-muted);
+  line-height: 1.5;
 }
 .jls-pro-features {
   display: grid;
@@ -238,15 +262,15 @@
 .jls-pro-contact {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 15px 18px;
-  border-radius: 15px;
+  gap: 16px;
+  padding: 13px 16px;
+  border-radius: 14px;
   border: 1.5px solid rgba(16, 185, 129, 0.34);
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), rgba(59, 130, 246, 0.08));
 }
 .jls-pro-qr {
-  width: 132px;
-  height: 132px;
+  width: 114px;
+  height: 114px;
   border-radius: 12px;
   object-fit: cover;
   background: #ffffff;

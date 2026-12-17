@@ -71,21 +71,21 @@ const ALLOWED_FILES_BY_SHELL: Record<StudioSkillShellType, readonly string[]> = 
 
 const BUILTIN_DEFAULTS: Record<string, { name: string; description: string; badge: string; shellType: StudioSkillShellType }> = {
   [BUILTIN_SCREENPLAY_KEY]: {
-    name: 'plus.小说转剧本',
-    description: '把小说改编为可修改的剧本，强化原文因果、内心声与动作衔接。',
-    badge: '标准',
+    name: '小说转剧本 · 开源基础版',
+    description: '粘贴小说正文，整理为结构清晰的场次、动作与人物对白剧本，可直接衔接下一步拆镜。',
+    badge: '开源免费',
     shellType: 'screenplay',
   },
   [MSX_SKILL_KEY]: {
-    name: '剧本转分镜 · 漫剧版',
-    description: '先确认画风、画幅和分段条件，再规划资产与分镜，支持 4 列时间预览与制作 JSON v2。',
-    badge: '漫剧',
+    name: '漫剧分镜 · 开源基础版',
+    description: '粘贴剧本，一键拆出角色/场景/道具资产与标准分镜 JSON v2 直接导入。',
+    badge: '开源免费',
     shellType: 'msx-storyboard',
   },
   [MSX_COMMERCE_SKILL_KEY]: {
-    name: '剧本转分镜 · 带货版',
-    description: '沿用 MSX 开拍设置与制作流程，逐句给对白和商品镜头排时间。',
-    badge: '带货',
+    name: '带货分镜 · 开源基础版',
+    description: '粘贴带货口播或卖点，一键拆出开场/痛点/产品展示分镜 JSON v2 导入。',
+    badge: '开源免费',
     shellType: 'msx-storyboard',
   },
 };

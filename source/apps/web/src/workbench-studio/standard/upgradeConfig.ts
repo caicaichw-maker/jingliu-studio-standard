@@ -20,17 +20,17 @@ export type UpgradeConfig = {
 }
 
 export const FALLBACK_UPGRADE_CONFIG: UpgradeConfig = {
-  headline: '镜流 Studio Pro',
-  subheadline: '标准版可继续免费使用。联网后自动拉取最新 Pro 功能说明、价格与开通方式。',
+  headline: '升级镜流 Studio Pro · 小白零基础，也能一键出片',
+  subheadline: '一个人跑出 5 人剪辑团队的产能 · 标准版免费开源，联网后自动拉取最新 Pro 方案。',
   wechatLabel: '正在连接服务获取最新开通方式',
   wechatTip: '如当前处于离线环境，请检查网络连接后重新打开本窗口查看最新 Pro 权益与获取方式。',
   proInstallerUrl: 'https://api.miimtv.top/updates/jingliu-studio/windows/',
   tiers: [],
   highlights: [
-    { title: '④ 全自动 AI 剪辑台 · 一键出成片', desc: '自动剔除重复动作与废镜、本机离线精准校对字幕、口播配乐自动避让，直接导出带字幕 MP4 与四轨剪映草稿。' },
-    { title: '10 套爆款短剧 / 带货私有创作技能', desc: '长小说直转分集剧本、极速漫剧、高转化带货分镜与爆款两步复刻，云端热更直接用。' },
-    { title: '多账号并发视频引擎 · 成本耗时直降 80%', desc: '独立隔离多账号自动排队并行出片、掉线自动补跑，彻底告别熬夜逐条复制等待。' },
-    { title: '全链路「活水母」伴随 + 原创语音播报', desc: '动态水母实时反馈进度，专属原创合成语音播报完工与异常，成片问题一键跳回原分镜返工。' },
+    { title: '④ AI 自动剪辑台 · 一键出成片', desc: '自动裁静音、对字幕、压配乐，20 秒直接吐出四轨剪映草稿。' },
+    { title: '10 套爆款短剧 / 带货技能', desc: '小说转剧、极速漫剧、高转化带货与爆款复刻，拿来就能出片。' },
+    { title: '多账号并发引擎 · 降本提速 80%', desc: '几十个分镜一键并行出片，掉线自动补跑，彻底告别熬夜盯屏。' },
+    { title: '专属「活水母」伴随 + 语音播报', desc: '全流程灵动水母陪伴与原创语音提醒，成片不满意一键回源返工。' },
   ],
 }
 

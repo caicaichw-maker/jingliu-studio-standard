@@ -1,0 +1,337 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "mingstudio-msx-preview"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "rows": {
+          "minItems": 1,
+          "maxItems": 1000,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "segment": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 150
+              },
+              "shot": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "startMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18000000
+              },
+              "endMs": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 18000000
+              },
+              "focus": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "segment",
+              "shot",
+              "startMs",
+              "endMs",
+              "focus"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "title",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "mingstudio-production"
+        },
+        "version": {
+          "type": "number",
+          "const": 2
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "novel",
+            "script",
+            "replica"
+          ]
+        },
+        "scriptText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100000
+        },
+        "episodes": {
+          "minItems": 1,
+          "maxItems": 30,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "scenes": {
+                "minItems": 1,
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "scenes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "assets": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "character",
+                  "pet",
+                  "scene",
+                  "prop"
+                ]
+              },
+              "aspect": {
+                "type": "string",
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "prompt": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16000
+              },
+              "referenceIds": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              },
+              "voice": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "stateVersion": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "reuse": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "mode": {
+                        "type": "string",
+                        "enum": [
+                          "reuse",
+                          "reference"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "mode"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "role",
+              "aspect",
+              "name",
+              "prompt",
+              "referenceIds",
+              "voice",
+              "stateVersion"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "shots": {
+          "minItems": 1,
+          "maxItems": 150,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "episodeId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "sceneIds": {
+                "minItems": 1,
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "duration": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 120
+              },
+              "prompt": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "referenceIds": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              }
+            },
+            "required": [
+              "id",
+              "episodeId",
+              "sceneIds",
+              "label",
+              "duration",
+              "prompt",
+              "referenceIds"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "selfCheck": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "title",
+        "origin",
+        "scriptText",
+        "episodes",
+        "assets",
+        "shots",
+        "selfCheck"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

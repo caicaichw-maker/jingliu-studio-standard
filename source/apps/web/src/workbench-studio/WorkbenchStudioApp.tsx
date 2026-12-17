@@ -29,7 +29,7 @@ import { projectStudioEpisodeData, resolveScriptStageStatus } from './studioProj
 import { useStudioProjectScope } from './useStudioProjectScope'
 import { useStudioStore } from './studioStore'
 import { isDoubaoCanvasCurrent } from '../ui/doubao/doubaoCanvasScope'
-import { StandardProModal } from './standard/StandardProModal'
+import { StandardProModal, type ProDemoKind } from './standard/StandardProModal'
 import { StudioStepperBar } from './StudioStepperBar'
 import { useTopbarStepperAnchor } from './useTopbarStepperAnchor'
 import { StudioProjectEpisodeBreadcrumb } from './StudioProjectEpisodeBreadcrumb'
@@ -71,8 +71,12 @@ export default function WorkbenchStudioApp(): JSX.Element {
   const editing = false
   const [proModalOpen, setProModalOpen] = React.useState(false)
   const [proModalReason, setProModalReason] = React.useState<string | undefined>(undefined)
-  const openProModal = React.useCallback((reason?: string) => {
+  const [proModalDemo, setProModalDemo] = React.useState(false)
+  const [proModalDemoKind, setProModalDemoKind] = React.useState<ProDemoKind>('ai-edit')
+  const openProModal = React.useCallback((reason?: string, showDemo = false, kind: ProDemoKind = 'ai-edit') => {
     setProModalReason(reason)
+    setProModalDemo(showDemo)
+    setProModalDemoKind(kind)
     setProModalOpen(true)
   }, [])
   const [dispatching, setDispatching] = React.useState(false)
@@ -187,7 +191,15 @@ export default function WorkbenchStudioApp(): JSX.Element {
     setBatchHistory([])
     useStudioStore.setState({ focusedShotId: null, scrollTarget: null, activeScrollItemId: '' })
   }, [currentScopeKey])
-  const enterEditor = (reason?: unknown) => openProModal(typeof reason === 'string' && reason.trim() ? reason : "第四步「水母 AI 剪辑台」（离线语音校对、自动避让、重复动作检测、四轨剪映草稿）为镜流 Studio Pro 核心能力。")
+  const enterEditor = (reason?: unknown) => {
+    const text = typeof reason === 'string' && reason.trim() ? reason : ''
+    const isConcurrent = /并发|多账号/.test(text)
+    openProModal(
+      text || "第四步「AI 自动剪辑台」（活水母 3D 自动铺轨、离线语音字幕、红光去静音、四轨剪映草稿）为镜流 Studio Pro 核心能力。",
+      true,
+      isConcurrent ? 'concurrent' : 'ai-edit',
+    )
+  }
   React.useEffect(() => {
     if (!currentScopeKey) {
       setEpisodeScriptProgress(null)
@@ -704,7 +716,7 @@ export default function WorkbenchStudioApp(): JSX.Element {
 
       
 
-      <StandardProModal opened={proModalOpen} reason={proModalReason} onClose={() => setProModalOpen(false)} />
+      <StandardProModal opened={proModalOpen} reason={proModalReason} showDemoVideo={proModalDemo} demoKind={proModalDemoKind} onClose={() => setProModalOpen(false)} />
 
       {/* 全局媒体预览兜底（确保版本对比等弹窗的全屏预览始终有效） */}
       <PreviewModal />

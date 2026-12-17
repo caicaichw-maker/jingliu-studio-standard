@@ -141,8 +141,8 @@ function loadBounds() {
   const area=electron.screen.getPrimaryDisplay().workAreaSize;
   if (workbenchEntry) {
     return {
-      width: Math.min(area.width, 1320, Math.max(1024, Math.round(area.width * .9))),
-      height: Math.min(area.height, 820, Math.max(680, Math.round(area.height * .9))),
+      width: Math.min(area.width, 1540, Math.max(1180, Math.round(area.width * .92))),
+      height: Math.min(area.height, 960, Math.max(760, Math.round(area.height * .92))),
     };
   }
   return { width: Math.min(area.width,Math.max(1024,Math.round(area.width*.9))), height: Math.min(area.height,Math.max(680,Math.round(area.height*.9))) };
