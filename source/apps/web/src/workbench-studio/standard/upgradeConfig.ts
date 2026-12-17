@@ -14,6 +14,7 @@ export type UpgradeConfig = {
   wechatLabel: string
   wechatTip: string
   qrImageUrl?: string
+  proInstallerUrl?: string
   tiers: ProTier[]
   highlights: { title: string; desc: string }[]
 }
@@ -23,6 +24,7 @@ export const FALLBACK_UPGRADE_CONFIG: UpgradeConfig = {
   subheadline: '标准版可继续免费使用。联网后自动拉取最新 Pro 功能说明、价格与开通方式。',
   wechatLabel: '正在连接服务获取最新开通方式',
   wechatTip: '如当前处于离线环境，请检查网络连接后重新打开本窗口查看最新 Pro 权益与获取方式。',
+  proInstallerUrl: 'https://api.miimtv.top/updates/jingliu-studio/windows/',
   tiers: [],
   highlights: [
     { title: '④ AI 剪辑台', desc: '智能初剪、本地离线语音识别与台词校对、口播避让、重复动作检测与四轨剪映草稿导出。' },
