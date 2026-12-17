@@ -1,6 +1,6 @@
 import React from 'react'
 import { Modal } from '@mantine/core'
-import { IconCheck, IconCrown, IconDownload } from '@tabler/icons-react'
+import { IconCheck, IconCrown, IconDownload, IconVolume, IconVolumeOff } from '@tabler/icons-react'
 import { FALLBACK_UPGRADE_CONFIG, fetchUpgradeConfig, type UpgradeConfig } from './upgradeConfig'
 import './standardProModal.css'
 
@@ -13,9 +13,14 @@ type Props = {
 export function StandardProModal({ opened, reason, onClose }: Props): JSX.Element {
   const [config, setConfig] = React.useState<UpgradeConfig>(FALLBACK_UPGRADE_CONFIG)
   const [loading, setLoading] = React.useState(false)
+  const [muted, setMuted] = React.useState(true)
+  const videoRef = React.useRef<HTMLVideoElement | null>(null)
 
   React.useEffect(() => {
-    if (!opened) return
+    if (!opened) {
+      setMuted(true)
+      return
+    }
     let alive = true
     setLoading(true)
     void fetchUpgradeConfig().then(({ config: next }) => {
@@ -28,6 +33,18 @@ export function StandardProModal({ opened, reason, onClose }: Props): JSX.Elemen
       alive = false
     }
   }, [opened])
+
+  const toggleSound = () => {
+    const next = !muted
+    setMuted(next)
+    if (videoRef.current) {
+      videoRef.current.muted = next
+      if (!next) {
+        videoRef.current.volume = 0.9
+        void videoRef.current.play().catch(() => {})
+      }
+    }
+  }
 
   const installerUrl = config.proInstallerUrl || 'https://api.miimtv.top/updates/jingliu-studio/windows/'
 
@@ -42,12 +59,35 @@ export function StandardProModal({ opened, reason, onClose }: Props): JSX.Elemen
         </span>
       }
       centered
-      size="xl"
+      size="860px"
     >
       <div className="jls-pro-modal">
         <div className="jls-pro-hero">
           <h3>{config.headline}</h3>
           <p>{typeof reason === 'string' && reason.trim() ? reason : config.subheadline}</p>
+        </div>
+
+        <div className="jls-pro-demo-stage">
+          <div className="jls-pro-demo-bar">
+            <span className="jls-pro-demo-label">
+              <i className="jls-pro-demo-dot" />
+              第 4 步 · AI 剪辑台「一键初剪」实机录屏（本地内置，免流量秒播）
+            </span>
+            <button type="button" className="jls-pro-sound-btn" onClick={toggleSound}>
+              {muted ? <IconVolumeOff size={14} /> : <IconVolume size={14} />}
+              <span>{muted ? '点击开启真实剪辑音效' : '已开启真实音效'}</span>
+            </button>
+          </div>
+          <video
+            ref={videoRef}
+            className="jls-pro-demo-video"
+            src="/pro-ai-edit-demo.mp4"
+            autoPlay
+            loop
+            muted={muted}
+            playsInline
+            controls
+          />
         </div>
 
         <div className="jls-pro-features">
