@@ -187,7 +187,7 @@ export default function WorkbenchStudioApp(): JSX.Element {
     setBatchHistory([])
     useStudioStore.setState({ focusedShotId: null, scrollTarget: null, activeScrollItemId: '' })
   }, [currentScopeKey])
-  const enterEditor = (reason?: string) => openProModal(reason || "第四步「水母 AI 剪辑台」（离线语音校对、自动避让、重复动作检测、四轨剪映草稿）为镜流 Studio Pro 核心能力。")
+  const enterEditor = (reason?: unknown) => openProModal(typeof reason === 'string' && reason.trim() ? reason : "第四步「水母 AI 剪辑台」（离线语音校对、自动避让、重复动作检测、四轨剪映草稿）为镜流 Studio Pro 核心能力。")
   React.useEffect(() => {
     if (!currentScopeKey) {
       setEpisodeScriptProgress(null)

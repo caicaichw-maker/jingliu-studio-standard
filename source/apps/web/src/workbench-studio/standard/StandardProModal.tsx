@@ -45,7 +45,7 @@ export function StandardProModal({ opened, reason, onClose }: Props): JSX.Elemen
       <div className="jls-pro-modal">
         <div className="jls-pro-hero">
           <h3>{config.headline}</h3>
-          <p>{reason || config.subheadline}</p>
+          <p>{typeof reason === 'string' && reason.trim() ? reason : config.subheadline}</p>
         </div>
 
         <div className="jls-pro-features">
