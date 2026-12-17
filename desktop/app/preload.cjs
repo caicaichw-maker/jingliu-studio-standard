@@ -2,34 +2,7 @@
 
 const { contextBridge, ipcRenderer } = require('electron');
 
-if (process.isMainFrame && location.pathname === '/workbench' &&
-    ipcRenderer.sendSync('studio-editor:available') === true) {
-  contextBridge.exposeInMainWorld('jingliuScriptInbox', {
-    open: (shotCount, diagnosis) => ipcRenderer.invoke('studio-script:open', shotCount, diagnosis),
-    review: (id, action) => ipcRenderer.invoke('studio-script:review', id, action),
-  })
-  contextBridge.exposeInMainWorld('jingliuEditor', {
-    show: (top, episode, theme) => ipcRenderer.invoke('studio-editor:place', top, episode, theme),
-    hide: () => ipcRenderer.invoke('studio-editor:place', null),
-    setTheme: theme => ipcRenderer.invoke('studio-editor:theme', theme),
-    action: id => ipcRenderer.invoke('studio-editor:action', id),
-    onShot: callback => {
-      const listener = (_, target) => callback(target)
-      ipcRenderer.on('studio-editor:shot', listener)
-      return () => ipcRenderer.removeListener('studio-editor:shot', listener)
-    },
-    onBar: callback => {
-      const listener = (_, state) => callback(state)
-      ipcRenderer.on('studio-editor:bar', listener)
-      return () => ipcRenderer.removeListener('studio-editor:bar', listener)
-    },
-    onFailure: callback => {
-      const listener = () => callback()
-      ipcRenderer.on('studio-editor:failed', listener)
-      return () => ipcRenderer.removeListener('studio-editor:failed', listener)
-    },
-  })
-}
+// 开源标准版不含闭源第四步 AI 剪辑宿主，无需同步 IPC 探测（避免阻塞渲染进程启动）
 
 contextBridge.exposeInMainWorld(
   'mingDesktop',

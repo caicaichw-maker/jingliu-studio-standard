@@ -330,9 +330,7 @@ if (primaryInstance) app.whenReady().then(async () => {
     },
   });
 
-  if (false) {
-    win.webContents.ipc.on('studio-editor:available',event => { event.returnValue = false; });
-  }
+  win.webContents.ipc.on('studio-editor:available', event => { event.returnValue = false; });
   if (workbenchEntry && process.platform === 'win32') {
     const appArgument = app.isPackaged ? '' : ` "${app.getAppPath()}"`;
     win.setAppDetails({
