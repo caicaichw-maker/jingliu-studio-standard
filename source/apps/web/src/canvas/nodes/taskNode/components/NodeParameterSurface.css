@@ -1,0 +1,44 @@
+.tc-node-parameter-surface {
+  --tc-color-text-primary: #ece8f1;
+  --tc-color-text-secondary: #c1b9cc;
+  --tc-color-surface-inline-weak: #302c37;
+  --tc-color-surface-inline: #37313e;
+  --tc-parameter-active: #42354f;
+  --tc-parameter-accent: #c6a9ec;
+}
+
+.tc-node-parameter-surface:is(.control-chips-menu-dropdown, .tc-generation-settings__dropdown) {
+  background: #25212b;
+  color: var(--tc-color-text-primary);
+  border: 1px solid #504658;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgb(8 6 13 / 38%);
+}
+
+.tc-node-parameter-surface .mantine-Menu-label {
+  color: var(--tc-color-text-secondary);
+}
+
+.tc-node-parameter-surface .mantine-Menu-divider {
+  border-color: #453d4b;
+}
+
+.tc-node-parameter-surface .mantine-Menu-item {
+  color: var(--tc-color-text-primary);
+}
+
+.tc-node-parameter-surface .mantine-Menu-item:is(:hover, [data-hovered]):not(:disabled) {
+  background: var(--tc-color-surface-inline);
+}
+
+.tc-node-parameter-surface .mantine-Menu-item[aria-current='true'],
+.tc-node-parameter-surface .mantine-Menu-item[aria-current='true']:hover,
+.tc-node-parameter-surface .mantine-Menu-item[aria-current='true'][data-hovered] {
+  background: var(--tc-parameter-active);
+  color: #eee1ff;
+}
+
+.tc-node-parameter-surface .mantine-Menu-item:focus-visible {
+  outline: 2px solid var(--tc-parameter-accent);
+  outline-offset: -2px;
+}

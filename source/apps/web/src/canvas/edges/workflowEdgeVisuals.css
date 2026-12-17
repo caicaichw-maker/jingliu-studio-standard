@@ -1,0 +1,32 @@
+.tc-canvas .react-flow__edge .tc-quiet-edge { stroke: #797783 !important; stroke-width:1px !important; opacity:.46 !important; filter:none; }
+:root[data-mantine-color-scheme="light"] .tc-canvas .react-flow__edge .tc-quiet-edge { stroke:#64616e !important; opacity:.24 !important; }
+:root .tc-canvas .react-flow__edge .tc-quiet-edge.tc-edge-emphasized,
+:root .tc-canvas .react-flow__edge:hover .tc-quiet-edge,
+:root .tc-canvas .react-flow__edge.selected .tc-quiet-edge { stroke:var(--tc-edge-selected,#aa91d9)!important; stroke-width:1.5px!important; opacity:.9!important; }
+:root .tc-canvas .react-flow__edge .tc-quiet-edge.typed-edge-path--running,
+:root .tc-canvas .react-flow__edge .tc-quiet-edge.orth-typed-edge-path--running,
+:root .tc-canvas .react-flow__edge .tc-quiet-edge.orth-typed-edge-path--reference-running { stroke:var(--tc-edge-running,#bba4e6)!important; stroke-width:1.8px!important; opacity:1!important; }
+.typed-edge-path, .orth-typed-edge-path { transition:stroke 140ms ease,opacity 140ms ease; }
+.tc-canvas .react-flow__edge:hover .react-flow__edge-path,
+.tc-canvas .react-flow__edge.selected .react-flow__edge-path { stroke:var(--tc-edge-selected) !important; }
+.tc-canvas .typed-edge-path--running,
+.tc-canvas .orth-typed-edge-path--running,
+.tc-canvas .orth-typed-edge-path--reference-running { stroke:var(--tc-edge-running) !important; stroke-width:1.8px !important; opacity:1 !important; filter:drop-shadow(0 0 3px rgba(170,145,217,.42)); }
+.tc-canvas .react-flow__edge.tc-edge-flowing .react-flow__edge-path { animation:none; will-change:auto; }
+.tc-edge-signal { fill:var(--tc-edge-signal); filter:drop-shadow(0 0 3px rgba(194,176,237,.6)); }
+.tc-edge-signal--trailing { opacity:.65; }
+.tc-canvas[data-dragging='true'] .tc-edge-signals { display:none; }
+@media(prefers-reduced-motion:reduce) { .typed-edge-path,.orth-typed-edge-path { transition:none; }.tc-edge-signals { display:none; }.tc-canvas .typed-edge-path--running,.tc-canvas .orth-typed-edge-path--running { filter:none; } }
+
+:root .tc-canvas .react-flow.tc-reference-tracing .react-flow__edge:not(.tc-reference-traced) .tc-quiet-edge.tc-edge-emphasized:not([class*="--running"]) {
+  stroke: #797783 !important; opacity:.46 !important; stroke-width:1px !important;
+}
+:root .tc-canvas .react-flow.tc-reference-tracing .react-flow__edge.tc-reference-traced .tc-quiet-edge {
+  stroke:var(--tc-color-brand-focus) !important; opacity:1 !important; stroke-width:2.5px !important;
+}
+:root .tc-canvas .react-flow.tc-reference-tracing .react-flow__node.tc-reference-source::after {
+  opacity:1; border:2px solid var(--tc-color-brand-focus); box-shadow:0 0 0 2px #16131a;
+}
+:root[data-mantine-color-scheme='dark'] .tc-canvas .react-flow:not(.tc-reference-tracing) .react-flow__edge:not(.selected):not(:hover) .tc-edge-emphasized:not([class*="--running"]) {
+  stroke: #ad9bc2 !important;
+}

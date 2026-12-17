@@ -1,0 +1,7 @@
+.h3-prompt-panel { min-width: 0; margin-top: 8px; }
+.h3-prompt-summary { cursor: pointer; font-size: 12px; padding: 6px 0; }
+.h3-prompt-candidate, .h3-prompt-source, .h3-prompt-history { margin-top: 6px; }
+.h3-prompt-preview { margin: 6px 0; }
+.h3-prompt-original { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 12px; max-height: 280px; overflow: auto; }
+.h3-prompt-actions { margin-top: 8px; }
+.h3-prompt-working, .h3-prompt-check, .h3-prompt-warning { margin: 6px 0; }

@@ -1,0 +1,120 @@
+.tc-canvas-assistant-surface[hidden]{display:none!important}
+/* The assistant retains its canvas preference; the execution workspace takes the full viewport. */
+html[data-ming-workbench]{--tc-ai-chat-reserved-width:0px!important}
+
+.tc-canvas-assistant-surface .tc-ai-chat--dock-right.tc-ai-chat--expanded {
+  right: 8px;
+  bottom: 8px;
+}
+
+.tc-canvas-assistant-surface .tc-ai-chat--maximized {
+  --assistant-corner-radius: 20px;
+  border-radius: var(--assistant-corner-radius);
+  overflow: clip;
+}
+.tc-canvas-assistant-surface .tc-ai-chat--maximized > .tc-ai-chat__backdrop {
+  border-radius: inherit;
+  clip-path: inset(0 round var(--assistant-corner-radius));
+}
+
+.tc-canvas-assistant-surface .tc-ai-chat:is(.tc-ai-chat--expanded, .tc-ai-chat--maximized) .tc-ai-chat__card {
+  border: 1px solid var(--tc-ai-chat-surface-border) !important;
+  border-radius: var(--assistant-corner-radius, 20px) !important;
+}
+
+/* The panel and its paper controls share opaque reading surfaces over the canvas. */
+:root[data-mantine-color-scheme="dark"] .tc-canvas-assistant-surface .tc-ai-chat {
+  --tc-studio-surface: #222226;
+  --tc-studio-panel: #2a292e;
+  --tc-studio-border: #424047;
+  --tc-ai-chat-surface-bg: var(--tc-studio-surface);
+  --tc-ai-chat-surface-border: var(--tc-studio-border);
+  --tc-color-text-primary: #e2dfe4;
+  --tc-color-text-secondary: #bbb7c0;
+}
+.tc-canvas-assistant-surface .tc-ai-chat:is(.tc-ai-chat--expanded,.tc-ai-chat--maximized) .tc-ai-chat__header {
+  background: transparent;
+  padding: 2px 0 7px;
+  border-radius: 0;
+}
+.tc-canvas-assistant-surface .tc-ai-chat__header .tc-ai-chat__icon:focus-visible {
+  outline: 2px solid var(--tc-color-brand-focus);
+}
+.tc-canvas-assistant-surface .tc-ai-chat--maximized .tc-ai-chat__card > :is(.tc-ai-chat__body,.tc-ai-chat__composer-shell,.tc-screenplay-next) {
+  width: min(100%, 740px);
+  align-self: center;
+  box-sizing: border-box;
+}
+.tc-canvas-assistant-surface .tc-ai-chat__messages {
+  padding: 8px 6px 14px;
+}
+.tc-canvas-assistant-surface .tc-ai-chat-bubble--assistant .tc-ai-chat-bubble__card {
+  width: 100%;
+  max-width: 100%;
+  padding: 5px 4px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+:root[data-mantine-color-scheme="dark"] .tc-canvas-assistant-surface .tc-ai-chat-bubble--assistant .tc-ai-chat-bubble__card {
+  --tc-studio-panel: var(--tc-studio-surface);
+  background: var(--tc-studio-surface) !important;
+}
+.tc-canvas-assistant-surface .tc-ai-chat-bubble__content,
+.tc-canvas-assistant-surface .tc-ai-chat-bubble__content .tc-ai-chat-markdown__paragraph {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.78;
+  color: var(--tc-color-text-primary);
+  overflow-wrap: anywhere;
+}
+.tc-canvas-assistant-surface .tc-ai-chat .tc-panel-card.tc-ai-chat__composer {
+  padding: 10px 12px !important;
+  container-type: inline-size;
+}
+.tc-canvas-assistant-surface .tc-ai-chat .tc-panel-card.tc-ai-chat__composer .tc-ai-chat__input-slot {
+  min-height: 0;
+}
+.tc-canvas-assistant-surface .tc-ai-chat .tc-panel-card.tc-ai-chat__composer .tc-ai-chat__input textarea {
+  min-height: 48px !important;
+  max-height: min(210px, 25dvh);
+}
+.tc-canvas-assistant-surface .tc-ai-chat .tc-panel-card.tc-ai-chat__composer .tc-ai-chat__composer-row {
+  row-gap: 4px;
+}
+.tc-canvas-assistant-surface .tc-ai-chat .tc-panel-card.tc-ai-chat__composer .tc-ai-chat__composer-tools {
+  border-top: 0;
+  padding-top: 0;
+}
+.tc-canvas-assistant-surface .tc-ai-chat .tc-panel-card.tc-ai-chat__composer :is(.tc-skill-picker__text-trigger,.tc-model-control__trigger) {
+  height: 32px;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+.tc-canvas-assistant-surface .tc-ai-chat .tc-panel-card.tc-ai-chat__composer :is(.tc-skill-picker__text-trigger,.tc-model-control__trigger):is(:hover,:focus-visible,[aria-expanded=true]) {
+  background: var(--tc-color-brand-soft) !important;
+}
+@container (min-width: 580px) {
+  .tc-canvas-assistant-surface .tc-ai-chat .tc-panel-card.tc-ai-chat__composer .tc-ai-chat__composer-row:not(:has(.tc-ai-chat__step-actions-host:not(:empty))) {
+    grid-template-columns: minmax(0,1fr) auto auto;
+    grid-template-areas: "input input input" "tools utilities actions";
+    align-items: center;
+  }
+}
+.tc-canvas-assistant-surface .tc-screenplay-next {
+  padding: 8px 12px;
+}
+.tc-canvas-assistant-surface .tc-screenplay-next:has(.tc-production-next-import) {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+}
+.tc-canvas-assistant-surface .tc-screenplay-next .tc-production-next-import {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  margin-top: 0;
+}
+.tc-canvas-assistant-surface .tc-screenplay-next .tc-production-next-hint {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}

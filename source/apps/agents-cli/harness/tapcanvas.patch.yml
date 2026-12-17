@@ -1,0 +1,93 @@
+# TapCanvas hard-cutover overlay for DeepSeek Harness's official `sdk` profile.
+# Hono supplies only per-turn facts and authorization. The Harness runtime owns
+# planning, skills, tool selection, subagents, persistence, and the agent loop.
+
+# MingStudio is a creative workspace. Skills remain available, while program
+# execution/source editing is absent from this product overlay.
+- id: tool-bash
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-fs-search
+  disabled: true
+- id: tool-str-replace-editor
+  disabled: true
+- id: tool-jobs
+  disabled: true
+- id: tool-todo
+  disabled: true
+- id: agent-instructions
+  disabled: true
+- id: tool-goal
+  disabled: true
+- id: tool-ralph
+  disabled: true
+- id: tool-web
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-subagent-list-agents
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-subagent-report
+  disabled: true
+- id: plan-mode
+  disabled: true
+- id: goal-round-driver
+  disabled: true
+- id: repeat-tool-reminder
+  disabled: true
+- id: session-title-llm
+  disabled: true
+
+- id: system-prompt
+  config:
+    persona: !!js process.env.TAPCANVAS_DSH_SYSTEM_PROMPT
+
+- id: llm-pi-ai
+  config:
+    providers:
+      tapcanvas:
+        displayName: TapCanvas Model Gateway
+        apiKeyEnv: TAPCANVAS_DSH_API_KEY
+        api: !!js process.env.TAPCANVAS_DSH_API_STYLE
+        baseURL: !!js process.env.TAPCANVAS_DSH_API_BASE_URL
+        defaultContextWindow: !!js Number(process.env.TAPCANVAS_DSH_CONTEXT_WINDOW)
+        defaultMaxTokens: !!js Number(process.env.TAPCANVAS_DSH_MAX_OUTPUT_TOKENS)
+        reasoning: !!js "process.env.TAPCANVAS_DSH_REASONING_EFFORT === 'none' ? 'off' : process.env.TAPCANVAS_DSH_REASONING_EFFORT || undefined"
+        models:
+          - id: !!js process.env.TAPCANVAS_DSH_MODEL
+            name: !!js process.env.TAPCANVAS_DSH_MODEL
+            contextWindow: !!js Number(process.env.TAPCANVAS_DSH_CONTEXT_WINDOW)
+            # This private gateway has no pi-ai catalog entry. Declare its wire
+            # vocabulary explicitly so the selected effort reaches the gateway unchanged.
+            reasoningEfforts: !!js |
+              process.env.TAPCANVAS_DSH_REASONING_EFFORT
+                ? { off: 'none', minimal: 'minimal', low: 'low', medium: 'medium', high: 'high', xhigh: 'xhigh', max: 'max' }
+                : false
+
+- id: skill-filesystem
+  config:
+    customSkillDirs: [!!js process.env.TAPCANVAS_DSH_REQUEST_SKILLS_DIR]
+
+- insert:
+    - id: tapcanvas-request-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: !!js process.env.TAPCANVAS_DSH_MCP_ENABLED !== 'true'
+      config:
+        serverName: tapcanvas
+        transport: streamable-http
+        url: !!js process.env.TAPCANVAS_DSH_MCP_URL
+        headers:
+          Authorization: !!js '`Bearer ${process.env.TAPCANVAS_DSH_MCP_TOKEN}`'
+        failOnStartupError: true
+        reconnect:
+          enabled: false
+        toolCallTimeoutMs: 600000

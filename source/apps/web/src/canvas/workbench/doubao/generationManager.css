@@ -1,0 +1,54 @@
+.jl-generation {
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+  color: var(--jls-ink, #eee);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.jl-generation button, .jl-generation select,
+.dw-workbench.dw-cut-workbench :is(.jl-lock,.jl-compare-link) {
+  border: 1px solid var(--jls-hair-strong, #555);
+  background: var(--jls-raised, #353535);
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 6px 12px;
+}
+.jl-generation button:hover:enabled, .jl-generation select:hover, .dw-workbench.dw-cut-workbench :is(.jl-lock,.jl-compare-link):hover:enabled {
+  border-color: var(--jls-accent);
+}
+.jl-generation button:disabled { opacity: .5; cursor: default; }
+.jl-generation .jl-g-primary { background: var(--jls-accent,#ef39aa); color: white; border-color: transparent; font-weight: 600; }
+.jl-generation footer, .jl-g-row, .jl-g-item, .jl-g-tabs, .jl-g-ref { display: flex; gap: 10px; align-items: center; }
+.jl-g-row, .jl-g-item { justify-content: space-between; }
+.jl-g-tabs button { flex: 1; }
+.jl-generation input { accent-color: var(--jls-accent); width: 16px; height: 16px; vertical-align: middle; margin-right: 6px; }
+.jl-generation footer { justify-content: flex-end; }
+.jl-g-items { overflow: auto; max-height: 42vh; border: 1px solid var(--jls-hair); border-radius: 12px; }
+.jl-g-item { padding: 13px; border-bottom: 1px solid var(--jls-hair); }
+.jl-g-item:last-child { border: none; }
+.jl-g-item label { display: flex; min-width: 0; align-items: center; cursor: pointer; }
+.jl-g-item :is(span,strong,em,small) { display: block; min-width: 0; overflow-wrap: anywhere; }
+.jl-g-item strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.jl-g-item input, .jl-g-item button { flex: none; }
+.jl-g-item em { font-style: normal; color: var(--jls-fail, #ff9587); }
+.jl-generation small, .jl-generation p { font-size: 13px; color: var(--jls-ink-3,#aaa); margin: 0; }
+.jl-g-items > p { padding: 28px; text-align: center; }
+.jl-g-tabs [aria-pressed=true], .jl-g-item:has(:checked), .dw-workbench.dw-cut-workbench .jl-lock[aria-pressed=true] {
+  color: var(--jls-accent-soft-ink); background: var(--jls-accent-soft);
+}
+.jl-g-compare { display: flex; gap: 15px; }
+.jl-g-compare section { min-width: 0; flex: 1; }
+.jl-g-compare video { width: 100%; height: clamp(170px,35vh,410px); object-fit: contain; border-radius: 10px; margin-block: 10px; background: #101010; }
+.jl-g-compare small { display: block; }
+.jl-g-compare details { margin-block: 8px; }
+.jl-g-compare summary { cursor: pointer; }
+.jl-g-compare pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 165px; overflow: auto; font: inherit; }
+.jl-g-ref { overflow: auto; gap: 5px; }
+.jl-g-ref img { width: 42px; height: 48px; object-fit: cover; border-radius: 5px; }
+.dw-workbench.dw-cut-workbench .jl-lock { flex: none; font-size: 12px; padding: 3px 7px; }
+.dw-workbench.dw-cut-workbench .jl-compare-link { margin: 5px 0 8px; font-size: 12px; width: 100%; }
+.jl-locked-tile { position: absolute; top: 6px; left: 7px; z-index: 4; color: white; background: #191919da; border-radius: 6px; padding: 3px 7px; font-size: 12px; pointer-events: none; }
+.dw-tile-frame:has(.jl-locked-tile) .dw-tile-check { display: none; }

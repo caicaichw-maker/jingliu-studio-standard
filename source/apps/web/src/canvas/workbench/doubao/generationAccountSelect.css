@@ -1,0 +1,4 @@
+.dw-generation-account-field{min-width:0;display:grid;gap:6px}
+.dw-generation-account{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px;align-items:center;min-width:0;font-size:12px}
+.dw-generation-account-note{margin:0;color:var(--dw-muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.dw-generation-account-note[data-error=true]{color:var(--dw-error)}

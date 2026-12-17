@@ -1,0 +1,16 @@
+{
+  "name": "jingliu-studio-standard-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "镜流 Studio Standard · 开源免费 AI 短剧/视频分镜工作台",
+  "author": "Jingliu Studio",
+  "license": "AGPL-3.0-or-later",
+  "main": "app/entry.cjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "39.8.10",
+    "electron-builder": "25.1.8"
+  }
+}

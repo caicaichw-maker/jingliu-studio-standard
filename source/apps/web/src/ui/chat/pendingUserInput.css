@@ -1,0 +1,5 @@
+.tc-ai-choice-custom { display: block; margin-top: 8px; }
+.tc-ai-choice-custom-input { display: block; width: 100%; box-sizing: border-box; resize: vertical; margin-top: 4px; padding: 8px 10px; background: #202126; color: #f1f3f5; border: 1px solid #454851; border-radius: 4px; font: inherit; font-size: 12px; line-height: 1.5; }
+.tc-ai-choice-custom-input::placeholder { color: #aab0bd; }
+.tc-ai-choice-custom-input:focus { outline: 2px solid var(--tc-color-brand); outline-offset: 1px; }
+.ming-guide-stage-input { flex-basis: 100%; min-width: 0; }

@@ -1,0 +1,25 @@
+.tc-neural-mark {
+  transform-origin: center;
+  transition: transform 180ms cubic-bezier(.16,1,.3,1);
+}
+.tc-studio-brand-name {
+  display: block;
+  flex-shrink: 0;
+}
+.tc-studio-brand-name__miim { fill: #f5f2f7; }
+.tc-studio-brand-name__tv { fill: var(--tc-color-brand, #a987f0); }
+.ming-neural-header__mark,
+.canvas-episode-header__back .tc-neural-mark {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+.ming-neural-header__brand:is(:hover,:focus-visible) .tc-neural-mark,
+.canvas-episode-header__back:is(:hover,:focus-visible) .tc-neural-mark {
+  transform: scale(1.13);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-neural-mark { transition: none; }
+  .ming-neural-header__brand:is(:hover,:focus-visible) .tc-neural-mark,
+  .canvas-episode-header__back:is(:hover,:focus-visible) .tc-neural-mark { transform: none; }
+}

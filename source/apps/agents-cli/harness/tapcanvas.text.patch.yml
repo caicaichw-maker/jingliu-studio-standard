@@ -1,0 +1,7 @@
+# Strict response overlay: all other native tools are disabled by the product overlay.
+- id: tool-skill
+  disabled: true
+- id: skill-filesystem
+  disabled: true
+- id: tapcanvas-request-mcp
+  disabled: true

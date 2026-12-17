@@ -1,0 +1,9 @@
+{
+  "name": "@frameflow/local-models",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./src/connection.mjs",
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=22.18.0" }
+}

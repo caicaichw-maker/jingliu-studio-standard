@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>miimTV</title>
+  <path fill="#ECEDEF" d="M12 25C5 22 4 10 11 7c6-3 12 1 15 6a31 31 0 0 1 12 0c3-5 9-9 15-6 7 3 6 15-1 18 5 6 7 13 4 20-3 10-13 16-24 16S11 55 8 45c-3-7-1-14 4-20Z"/>
+  <path fill="#171B22" d="M11 12c-2 3-1 7 3 9l5-5c-2-4-5-5-8-4Zm42 0c-3-1-6 0-8 4l5 5c4-2 5-6 3-9Z"/>
+  <path d="M24 24v-7l8 8 8-8v7" fill="none" stroke="#171B22" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#171B22" d="m9 30 12 5-2 4-12-3Zm-1 12 11-1 1 4-10 3Zm47-12-12 5 2 4 12-3Zm1 12-11-1-1 4 10 3Z"/>
+  <path d="m22 35 5 2m10 0 5-2" stroke="#171B22" stroke-width="3.5" stroke-linecap="round"/>
+  <path fill="#FFF" d="M32 41c-9-5-14-1-12 5 1 6 8 9 12 6 4 3 11 0 12-6 2-6-3-10-12-5Z"/>
+  <path fill="#22D3EE" d="M28 42h8l-4 5Z"/>
+  <path d="M32 47v3m-4 1 4-1 4 1" stroke="#171B22" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

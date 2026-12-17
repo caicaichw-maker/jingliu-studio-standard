@@ -1,0 +1,29 @@
+.production-novel-navigation{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.production-chapter-picker{display:flex;align-items:center;gap:10px;min-width:0;max-width:520px;flex:1;font-size:12px}
+.production-chapter-label{flex-shrink:0;color:#a9afb9}.production-chapter-select{min-width:0;flex:1;width:100%;height:31px;font:inherit}
+.production-chapter-total{font-size:12px;color:#a9afb9;white-space:nowrap}.production-chapters-refresh{flex-shrink:0}
+.production-entry-choice{display:flex;gap:8px}.production-entry-choice button[aria-pressed=true]{background:#1b2b48;color:#eef0f4}
+.production-contextbar:has(.production-change-entry){padding-right:220px}.production-change-entry{position:absolute;right:125px;font-size:12px!important}
+.production-library-scope{display:flex;gap:4px;padding:0 12px 10px}.production-library-scope button{font-size:12px;flex:1}.production-library-scope button[aria-pressed=true]{background:#202b3e;color:#dce7ff}
+.production-project-asset-source{display:block;font-size:11px;line-height:1.5;color:#a9afb9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding:0 6px 6px}
+.production-project-asset-image{position:relative}.production-project-asset-thumbnail{width:100%;height:100%;object-fit:contain}
+.production-reference-asset{padding:9px!important}.production-project-provenance{font-size:11px;overflow-wrap:anywhere;color:#a9afb9;line-height:1.8}
+.production-novel-range{display:flex;flex-direction:column;gap:6px;padding:12px 14px;font-size:12px;color:#a9afb9}.production-novel-range-title{font-weight:500;color:#d9dfe9}.production-novel-range-value{overflow-wrap:anywhere}
+.production-novel-document-list{display:flex;flex-direction:column;gap:4px}.production-novel-document{display:flex!important;flex-direction:column;align-items:stretch!important;text-align:left;gap:6px;padding:12px!important;background:transparent!important;flex-shrink:0}
+.production-novel-document[aria-pressed=true]{background:#172238!important}.production-document-name{font-size:13px;font-weight:500;overflow-wrap:anywhere}.production-document-meta{font-size:11px;color:#a9afb9}.production-document-excerpt{font-size:12px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;color:#a9afb9;white-space:pre-wrap}
+.production-novel-empty{padding:16px}.production-novel-empty-title{font-size:15px!important;font-weight:500}.production-novel-empty-import{font-size:12px}
+.production-editor-work[data-document=true]{grid-template-columns:minmax(0,1fr)}.production-editor-work[data-document=true]>.production-editor-side{display:none}
+@container (max-width:820px){.production-chapter-label,.production-chapter-total{display:none}.production-novel-navigation{gap:4px}.production-chapter-picker{gap:0}}
+
+.production-episode-add { flex-shrink: 0; border: 1px solid #444; border-radius: 7px; padding: 7px 10px; color: #eee; background: #292a2d; cursor: pointer; }
+.production-episode-add:disabled { opacity: .45; cursor: default; }
+.production-new-episode { display: grid; gap: 16px; color: var(--mantine-color-text); }
+.production-new-episode > p { margin: 0; color: var(--mantine-color-dimmed); font-size: 13px; line-height: 1.7; }
+.production-new-episode > label { display: grid; gap: 7px; font-size: 13px; }
+.production-new-episode input:not([type=checkbox]), .production-new-episode textarea { width: 100%; box-sizing: border-box; color: inherit; font: inherit; background: var(--mantine-color-body); border: 1px solid var(--mantine-color-default-border); border-radius: 7px; padding: 10px 12px; resize: vertical; }
+.production-new-episode .production-episode-continuation { display: flex; align-items: center; gap: 8px; }
+.production-new-episode footer { display: flex; justify-content: flex-end; gap: 10px; }
+.production-new-episode footer button { padding: 9px 14px; border-radius: 7px; border: 1px solid var(--mantine-color-default-border); cursor: pointer; color: inherit; background: var(--mantine-color-default); }
+.production-new-episode footer .production-primary { background: #eee; color: #191a1c; }
+.production-new-episode :focus-visible, .production-episode-add:focus-visible { outline: 2px solid #8eacff; outline-offset: 2px; }
+@media (max-width: 850px) { .production-novel-navigation { flex-wrap: wrap; } }

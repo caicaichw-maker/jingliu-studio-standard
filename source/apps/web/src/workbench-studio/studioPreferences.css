@@ -1,0 +1,40 @@
+.jls-prefs{max-height:calc(100dvh - 78px);overflow:auto;padding:14px 16px;color:var(--jls-ink);font-size:var(--jls-fs-sm);scrollbar-width:thin}
+.jls-prefs strong{font-weight:600;font-size:var(--jls-fs-md)}
+.jls-prefs button{font:inherit;cursor:pointer;color:inherit}
+.jls-prefs button:not(.jls-seg-tab){display:flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px}
+.jls-prefs button:hover{color:var(--jls-accent-soft-ink)}
+.jls-pref-line,.jls-pref-choices,.jls-pref-line span{display:flex;align-items:center;gap:7px;justify-content:space-between}
+.jls-pref-caption,.jls-pref-font{margin:12px 0 7px;font-size:var(--jls-fs-xs);color:var(--jls-ink-2)}
+.jls-pref-choices button:not(.jls-seg-tab){flex:1;flex-direction:column;padding:3px;font-size:var(--jls-fs-xs)}
+.jls-pref-swatch{width:100%;height:39px;border-radius:var(--jls-r-md);border:1px solid var(--jls-hair-strong);position:relative;background:linear-gradient(to right,#18181c 26%,#0e0e11 26%)}
+.jls-pref-swatch[data-theme=charcoal]{background:linear-gradient(to right,#343436 26%,#242426 26%)}
+.jls-pref-swatch[data-theme=light]{background:linear-gradient(to right,#dfdfe6 26%,#f8f8fb 26%)}
+.jls-pref-swatch:before{content:'';position:absolute;top:23%;left:35%;width:52%;height:17%;background:#85858c50;border-radius:var(--jls-r-xs);box-shadow:0 10px #85858c38}
+.jls-pref-swatch svg{position:absolute;right:4px;bottom:4px;border-radius:50%;color:var(--jls-on-accent);background:var(--jls-solid-accent)}
+.jls-pref-choices [aria-pressed=true] .jls-pref-swatch{outline:1.5px solid var(--jls-accent);outline-offset:1px}
+.jls-prefs .jls-seg-tab[data-active=true]{background:var(--jls-raised);color:var(--jls-ink);border-color:var(--jls-accent)}
+.jls-prefs .jls-seg-tab:focus-visible{outline:2px solid var(--jls-accent);outline-offset:1px}
+.jls-pref-font .jls-seg-tab{width:56px;height:26px;font-size:var(--jls-fs-xs)}
+.jls-prefs .jls-pref-rule{border-top:1px solid var(--jls-hair-strong)!important;padding:12px 0 0!important;margin-top:14px;width:100%}
+.jls-prefs .jls-pref-preview{color:var(--jls-accent-soft-ink);font-size:var(--jls-fs-xs)}
+.jls-pref-controls{margin:4px -8px 0}
+.jls-pref-controls .jls-pop-divider{display:none}
+.jls-pref-notes{font-size:var(--jls-fs-2xs);line-height:1.8;color:var(--jls-ink-3);margin-top:3px}
+.jls-pref-line[role=switch] i{width:32px;border-radius:var(--jls-r-pill);background:var(--jls-raised);padding:3px}
+.jls-pref-line[role=switch] i:before{content:'';display:block;border-radius:50%;background:var(--jls-on-accent);width:13px;height:13px;transition:transform .16s}
+.jls-pref-line[aria-checked=true] i{background:var(--jls-solid-accent)}
+.jls-pref-line[aria-checked=true] i:before{transform:translateX(13px)}
+.jls-pref-demo{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:21px 12px 8px;height:78px;background:var(--jls-canvas);color:var(--jls-ink);border:1px solid var(--jls-hair);border-radius:var(--jls-r-lg);margin:8px 0;overflow:hidden}
+.jls-pref-star{position:absolute;left:27px;top:29px;border:1px solid var(--jls-accent-ring);border-radius:50%;width:32px;line-height:30px;text-align:center;color:var(--jls-on-accent);background:radial-gradient(var(--jls-accent),var(--jls-solid-accent));box-shadow:0 0 14px color-mix(in srgb,var(--jls-accent) 60%,transparent)}
+.jls-pref-demo-text{position:absolute;top:6px;left:11px;font-size:var(--jls-fs-2xs)}
+.jls-pref-demo[data-hint=top] .jls-pref-demo-text{left:auto;right:13px}
+.jls-pref-demo[data-hint=follow] .jls-pref-demo-text{animation:jls-tip-fade 2s forwards}
+.jls-pref-target{width:49px;height:36px;border:1px solid var(--jls-border-strong);border-radius:var(--jls-r-xs);background:radial-gradient(var(--jls-raised),var(--jls-card))}
+.jls-pref-target i{display:block;width:12px;height:17px;background:var(--jls-accent);clip-path:polygon(0 0,100% 58%,51% 62%,28% 100%);animation:jls-tip-fly 1.5s infinite}
+.jls-pref-target:nth-last-child(2) i{animation-delay:.2s;background:var(--jls-fx-voice)}
+.jls-pref-target:last-child i{animation-delay:.35s;background:var(--jls-fx-caption)}
+.jls-pref-demo[data-mode=all] i{animation:jls-tip-drift 1s infinite alternate}
+.jls-pref-demo[data-mode=off] i{display:none}
+@keyframes jls-tip-fade{80%{opacity:1}100%{opacity:0}}
+@keyframes jls-tip-fly{0%{opacity:0;transform:translate(-90px,12px)}30%{opacity:1}80%,100%{opacity:0;transform:translate(22px,8px)}}
+@keyframes jls-tip-drift{from{transform:translate(6px,12px)}to{transform:translate(26px,6px)}}

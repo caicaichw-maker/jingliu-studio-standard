@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>miimTV</title>
+  <path fill="#ECEDEF" d="M15 27C9 23 7 14 10 11c4-4 11 2 14 13l4-1c1-10 3-20 8-20 6 0 8 10 7 23 8 4 12 11 11 19-1 10-10 16-22 16S10 55 9 45c-1-7 1-13 6-18Z"/>
+  <path fill="#171B22" d="M16 14c4 1 7 5 8 10l-5 1c-3-3-5-8-3-11Zm18-4c-2 2-3 8-3 13h6c1-6 0-11-3-13Z"/>
+  <ellipse cx="24" cy="40" rx="2.7" ry="3.4" fill="#171B22"/>
+  <ellipse cx="40" cy="40" rx="2.7" ry="3.4" fill="#171B22"/>
+  <path d="m29 48 3 2 3-2" fill="none" stroke="#171B22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m44 47 3-1" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "overview": {
+    "adaptedFrom": "定稿剧本 node_screenplay_final",
+    "aspect": "16:9",
+    "clipCount": "6",
+    "shotCount": "19",
+    "title": "《纸船》分镜镜头表",
+    "totalDuration": "86s"
+  },
+  "columns": [
+    {
+      "key": "shotNo",
+      "label": "镜号",
+      "scope": "shot"
+    },
+    {
+      "key": "clipNo",
+      "label": "生成段(≤15s)",
+      "scope": "shot"
+    },
+    {
+      "key": "duration",
+      "label": "时长",
+      "scope": "shot"
+    },
+    {
+      "key": "shotType",
+      "label": "景别机位",
+      "scope": "shot"
+    },
+    {
+      "key": "action",
+      "label": "主体动作与微表情调度",
+      "scope": "shot"
+    },
+    {
+      "key": "camera",
+      "label": "运镜与光影视听",
+      "scope": "shot"
+    },
+    {
+      "key": "dialogue",
+      "label": "台词/对白(逐字保留)",
+      "scope": "timeline"
+    },
+    {
+      "key": "sound",
+      "label": "环境音效设计",
+      "scope": "timeline"
+    },
+    {
+      "key": "reference",
+      "label": "资产引用绑定",
+      "scope": "shot"
+    },
+    {
+      "key": "prompt",
+      "label": "视频生成提示词(Prompt)",
+      "scope": "shot"
+    }
+  ],
+  "rows": [
+    {
+      "id": "row_01",
+      "shotId": "01",
+      "values": {
+        "action": "暮色渐垂的雨后青石板巷口，冷湿石板路面泛着幽微反光，积水倒映灰蓝暮色。浅水洼中一只白色折纸船静静漂浮，微风吹皱水面轻轻晃动。",
+        "camera": "固定全景机位，缓缓向前微推至水洼",
+        "clipNo": "Clip 1 (0-4s)",
+        "dialogue": "（无对白）",
+        "duration": "4s",
+        "prompt": "电影感雨后傍晚老巷口全景，青石板路潮湿泛光，凹凸不平的水洼倒映着灰蓝暮色天光。一处积水洼中静静漂浮着一只小小的白色折纸船，水面泛起细微波纹，氛围清冷潮湿、宁静孤寂。",
+        "reference": "node_asset_scene_alley, node_asset_prop_boat",
+        "shotNo": "01",
+        "shotType": "远景/全景",
+        "sound": "雨后巷口滴水声，微风穿堂的低鸣声，远处隐约鸽哨"
+      }
+    },
+    {
+      "id": "row_02",
+      "shotId": "02",
+      "values": {
+        "action": "白纸船微距特写。纸船下半部被积水浸透泡软呈现半透明纤维感，船身折线依旧平整坚挺。船头侧面清晰露出铅笔歪扭工整写下的两个字：“给我”。水纹轻荡。",
+        "camera": "微距微俯特写，极浅景深，水面焦点清晰，慢速水平微摇",
+        "clipNo": "Clip 1 (4-8s)",
+        "dialogue": "（无对白）",
+        "duration": "4s",
+        "prompt": "极近特写镜头，水洼中漂浮的白色折纸船，纸张底部被水浸湿泡软微透，折痕严整对称。船头侧面清晰可见歪歪扭扭的铅笔字迹“给我”，水面波纹轻微荡漾，水滴反光细腻。",
+        "reference": "node_asset_prop_boat",
+        "shotNo": "02",
+        "shotType": "特写",
+        "sound": "近处水滴落在水洼的清脆“叮咚”声，轻微水流声"
+      }
+    },
+    {
+      "id": "row_03",
+      "shotId": "03",
+      "values": {
+        "action": "7岁女孩小满（穿黄色连帽雨衣、深蓝雨靴、手提小花伞）从巷道一侧走入画面。看到水洼中的纸船，脚步停住，眼神流露纯真与好奇，微微歪头打量。",
+        "camera": "平视中景，跟随小满入画轻微横移后锁定",
+        "clipNo": "Clip 1 (8-11s)",
+        "dialogue": "（无对白）",
+        "duration": "3s",
+        "prompt": "中景，7岁东亚女孩小满，明黄色连帽雨衣，深蓝雨靴，手握一把折叠小花伞，停在雨后老巷口石板路上，低头好奇看着地面水洼，纯真清澈的大眼睛，神态灵动专注。",
+        "reference": "node_asset_char_xiaoman, node_asset_scene_alley, node_asset_prop_umbrella_small",
+        "shotNo": "03",
+        "shotType": "中景",
+        "sound": "雨靴踩在湿漉漉石板路上的清脆水渍声“啪嗒、啪嗒”，随后脚步停下"
+      }
+    },
+    {
+      "id": "row_04",
+      "shotId": "04",
+      "values": {
+        "action": "小满轻轻蹲下身，双手极其轻柔地伸向水面，掌心平托，小心翼翼地将泡软的白色纸船从水中捧起，低头专注凝视船身，眼眸清亮。",
+        "camera": "低角度俯拍近景，镜头从小满专注的脸庞自然摇移下切至双手捧船的手部动作",
+        "clipNo": "Clip 1 (11-14s)",
+        "dialogue": "（无对白）",
+        "duration": "3s",
+        "prompt": "近景至特写，黄色雨衣女孩小满蹲在水洼旁，双手轻柔平托着一只底部泡软的白色折纸船捧离水面，水珠从船底滴落，小满眼神清澈而温柔，神态极其小心翼翼。",
+        "reference": "node_asset_char_xiaoman, node_asset_prop_boat",
+        "shotNo": "04",
+        "shotType": "近景/手部特写",
+        "sound": "双手探入水洼带起的轻微水花与涟漪声，小满平缓的轻微呼吸声"
+      }
+    },
+    {
+      "id": "row_05",
+      "shotId": "05",
+      "values": {
+        "action": "老巷旁修伞铺半掩木门猛然被推开。60岁修伞师傅老周系着深色皮围裙，满头花白短发，右腿微瘸，急匆匆从门内一瘸一拐迈出，神色焦急万分。",
+        "camera": "中景，门框内向外快速推摇机位，捕捉老周推门与出场动作",
+        "clipNo": "Clip 2 (0-4s)",
+        "dialogue": "老周（急切，画外大喊）：别动！",
+        "duration": "4s",
+        "prompt": "中全景，老旧修伞铺半掩木门猛然推开，60岁修伞老匠人老周系深色磨损皮围裙，神情焦急严厉，拖着微瘸右腿慌忙迈出门槛，面部皱纹深刻，眼神充满急迫与担忧。",
+        "reference": "node_asset_char_laozhou, node_asset_scene_alley",
+        "shotNo": "05",
+        "shotType": "中景/全景",
+        "sound": "旧木门猛烈推开撞击声“哐当”，老周急促而沙哑有力的吼声，瘸腿快步踏在湿石板上的重脚步声"
+      }
+    },
+    {
+      "id": "row_06",
+      "shotId": "06",
+      "values": {
+        "action": "小满听到喊声被猛地吓了一跳，肩膀猛然一耸，怯生生地僵立在水洼旁。双手依旧稳稳平托着湿漉漉的白纸船不敢乱动，大眼睛惊慌茫然地望向声音方向。",
+        "camera": "低机位仰拍近景，轻微震荡微颤后对焦小满惊愕神情",
+        "clipNo": "Clip 2 (4-7s)",
+        "dialogue": "（无对白）",
+        "duration": "3s",
+        "prompt": "近景特写，黄色雨衣女孩小满蹲在地上被突如其来的喊声吓到，身体微微紧绷僵住，双手仍牢牢托着纸船，清亮的大眼睛露出怯生生、茫然无措的惊恐与无辜表情。",
+        "reference": "node_asset_char_xiaoman, node_asset_prop_boat",
+        "shotNo": "06",
+        "shotType": "近景/特写",
+        "sound": "急促吸气声，水洼中水珠落下的轻微滴答声"
+      }
+    },
+    {
+      "id": "row_07",
+      "shotId": "07",
+      "values": {
+        "action": "老周一瘸一拐走到小满面前站定，看清只是个单薄小女孩，严厉神情瞬间瓦解，眼眸泛起柔和与思念，语气放缓带一丝叹息，双手在围裙上轻轻蹭了蹭。",
+        "camera": "微俯平视中近景，焦点落在老周饱经风霜的脸庞，微慢镜头推向老周温和双眼",
+        "clipNo": "Clip 2 (7-15s)",
+        "dialogue": "老周（语气放缓，温和带一丝叹息）：孩子，别动它……那船是我小孙女折的。她上周搬走了，走前折了这个，是留给常来这儿躲雨的那只猫的。",
+        "duration": "8s",
+        "prompt": "近景，60岁修伞老人老周面容特写，深褐皱纹，胡茬泛白，眼神由原本的焦躁严厉彻底转变为慈祥、沧桑与深沉的思念，嘴唇微动缓缓开口说话，神态充满悲悯与温情。",
+        "reference": "node_asset_char_laozhou, node_asset_scene_alley",
+        "shotNo": "07",
+        "shotType": "正打近景/中近景",
+        "sound": "老周苍老粗粝却温和真挚的嗓音，语调带着长长的叹息与思念，背景巷道穿堂风低语"
+      }
+    },
+    {
+      "id": "row_08",
+      "shotId": "08",
+      "values": {
+        "action": "小满认真听完，眼眸微动，看了看手中纸船，又抬头看老周。小满乖巧点头，俯下身极其轻缓地将泡软的纸船重新放回水洼漂浮位置，水面荡起浅浅涟漪。",
+        "camera": "小满侧近景摇至水洼特写，动作流畅，柔和下沉",
+        "clipNo": "Clip 3 (0-4s)",
+        "dialogue": "（无对白）",
+        "duration": "4s",
+        "prompt": "近景，黄色雨衣小女孩小满眼神流露出懂事与同理心，乖巧点头，双手极其轻柔地把手中的白色折纸船重新放回清凉的水洼中，水面泛起温柔微小的同心圆涟漪。",
+        "reference": "node_asset_char_xiaoman, node_asset_prop_boat",
+        "shotNo": "08",
+        "shotType": "近景/特写",
+        "sound": "纸船重新落水轻微的“沙”声，水波荡漾轻响"
+      }
+    },
+    {
+      "id": "row_09",
+      "shotId": "09",
+      "values": {
+        "action": "巷墙拐角处一个受潮微塌的废弃旧纸箱后，静止片刻后，悄悄探出一只橘白色小猫脑袋，粉红鼻头抽动，警惕而敏锐地打量四周。",
+        "camera": "地面平视机位，由纸箱全景慢速向前推移至小猫探头的半身",
+        "clipNo": "Clip 3 (4-8s)",
+        "dialogue": "（无对白）",
+        "duration": "4s",
+        "prompt": "低角度平视中景，湿漉漉的老巷石墙根下，破旧微塌的潮湿纸箱后，探出一只娇小玲珑的橘白相间小猫脑袋，耳朵微微转动，粉色鼻头，警惕而怯生生地打量外部环境。",
+        "reference": "node_asset_char_cat, node_asset_scene_alley",
+        "shotNo": "09",
+        "shotType": "全景转中景",
+        "sound": "废旧纸箱轻微摩擦声，小猫极轻柔的一声细弱猫叫“喵……”"
+      }
+    },
+    {
+      "id": "row_10",
+      "shotId": "10",
+      "values": {
+        "action": "橘白小猫确认安全后，轻巧迈步走出纸箱阴影。毛发微湿，步履轻盈无声，迈着优雅小心的步子径直走到水洼边停下。",
+        "camera": "贴地跟拍镜头，平视跟拍小猫行走的四爪与身形",
+        "clipNo": "Clip 3 (8-11s)",
+        "dialogue": "（无对白）",
+        "duration": "3s",
+        "prompt": "贴地跟拍，橘白相间流浪小猫从潮湿阴影处迈步走出，体态轻盈优雅，脚步轻巧谨慎地走向水洼边缘，背部橘色斑纹分明，毛发带着微湿光泽。",
+        "reference": "node_asset_char_cat, node_asset_scene_alley",
+        "shotNo": "10",
+        "shotType": "全景/跟移中景",
+        "sound": "猫爪踩在湿石板上极轻的细微湿音，巷口微风声"
+      }
+    },
+    {
+      "id": "row_11",
+      "shotId": "11",
+      "values": {
+        "action": "小猫在水洼边俯下身，鼻尖轻轻凑近白纸船，认真嗅了嗅船身。嗅罢，小猫缓缓抬头，纯净琥珀色圆眼睛静静凝视蹲在前面的小满，安详信任没有逃跑。",
+        "camera": "特写镜头，低角度水面平视，小猫鼻尖嗅船到抬头对视",
+        "clipNo": "Clip 3 (11-14s)",
+        "dialogue": "（无对白）",
+        "duration": "3s",
+        "prompt": "水面近景特写，橘白小猫低头嗅着漂浮在水洼中的白纸船，随后缓缓抬头，琥珀色大眼睛平静温顺地凝视前方，神态安详信任，画面充满童话般的情感交汇与治愈感。",
+        "reference": "node_asset_char_cat, node_asset_prop_boat, node_asset_char_xiaoman",
+        "shotNo": "11",
+        "shotType": "近景/特写",
+        "sound": "小猫抽动鼻子的细微嗅气声，温柔喉音呼噜声"
+      }
+    },
+    {
+      "id": "row_12",
+      "shotId": "12",
+      "values": {
+        "action": "阴沉天空突然飘下细密雨丝，细碎雨点打在青石板和水洼里，溅起涟漪水花。小满回过神，单手迅速撑开折叠小花伞。",
+        "camera": "微仰角度，捕捉细密雨丝从天而降，小满撑伞展开的瞬间",
+        "clipNo": "Clip 4 (0-3s)",
+        "dialogue": "（无对白）",
+        "duration": "3s",
+        "prompt": "中景，天空细雨复落，密密匝匝的雨丝飘洒在阴凉的老巷中，7岁小女孩小满利落撑开一把彩色折叠小花伞，伞面迎着细碎雨丝，水花四溅。",
+        "reference": "node_asset_char_xiaoman, node_asset_prop_umbrella_small, node_asset_scene_alley",
+        "shotNo": "12",
+        "shotType": "仰拍中景/全景",
+        "sound": "雨点密集落下的沙沙雨声骤起，折叠伞撑开“啪嗒”一声脆响"
+      }
+    },
+    {
+      "id": "row_13",
+      "shotId": "13",
+      "values": {
+        "action": "小满没有把伞遮在自己头顶，而是双手握住伞柄，倾尽全身力气将伞面重重向前斜斜推过去，严严实实罩在水洼和小猫上方，为小猫和纸船遮风挡雨。",
+        "camera": "侧向中景，稳定机位展现小满极度前倾身体的保护姿态与空间关系",
+        "clipNo": "Clip 4 (3-8s)",
+        "dialogue": "（无对白）",
+        "duration": "5s",
+        "prompt": "侧面中景，黄色雨衣小女孩小满双手紧握彩色小花伞，整个单薄身躯极度向前倾斜，将伞面大角度倾斜严实罩在水洼上方。伞下水面中的白纸船和小猫被完全遮蔽保护，构图极具张力与温情。",
+        "reference": "node_asset_char_xiaoman, node_asset_prop_umbrella_small, node_asset_char_cat, node_asset_prop_boat",
+        "shotNo": "13",
+        "shotType": "中全景",
+        "sound": "小满用力吸气的声音，雨滴击打在小花伞布面上发出沉闷集中的“噼啪”声"
+      }
+    },
+    {
+      "id": "row_14",
+      "shotId": "14",
+      "values": {
+        "action": "冰凉雨点砸在小满裸露的左肩与后背上，衣衫迅速湿透紧贴。小满下意识耸肩抵御寒意，但两手紧紧攥着伞柄纹丝不动。小猫在伞下干燥处缩起爪子安静注视着小满。",
+        "camera": "从小满淋湿的左肩雨丝特写，平移微俯对准伞下小猫仰望的静止神态",
+        "clipNo": "Clip 4 (8-14s)",
+        "dialogue": "（无对白）",
+        "duration": "6s",
+        "prompt": "特写，细雨密密麻麻砸落在女孩小满单薄的左肩与背上，衣服被雨水湿透大片紧贴肩膀，小满轻微缩肩却死死握住伞柄不动；伞下干燥处的小猫安宁蜷爪仰视，神态依恋安详。",
+        "reference": "node_asset_char_xiaoman, node_asset_char_cat, node_asset_prop_umbrella_small",
+        "shotNo": "14",
+        "shotType": "特写/近景双拼",
+        "sound": "雨水击打小满肩膀衣服的湿透啪嗒声，小满极轻微的颤抖呼吸声，伞下安静平稳的雨落声"
+      }
+    },
+    {
+      "id": "row_15",
+      "shotId": "15",
+      "values": {
+        "action": "老周站在铺前屋檐下，静静目睹小满倾伞挡雨全过程，神情微凝，眼神大为触动。老周沉默转身，跛着腿快步走回修伞铺内。",
+        "camera": "老周面部中近景慢速移至其跛行背影，镜头平实而克制",
+        "clipNo": "Clip 5 (0-4s)",
+        "dialogue": "（无对白）",
+        "duration": "4s",
+        "prompt": "中近景，修伞老周站在铺前屋檐下，面容沧桑深沉，眼眶微润，注视着前方倾伞护猫的女孩背影，内心深受触动。老周一语不发，沉默转身跛行步入昏暗的铺子内。",
+        "reference": "node_asset_char_laozhou, node_asset_scene_alley",
+        "shotNo": "15",
+        "shotType": "中近景",
+        "sound": "沙沙细雨声衬托下，老周在铺内翻找雨伞的轻微翻动碰撞声，瘸腿脚步声"
+      }
+    },
+    {
+      "id": "row_16",
+      "shotId": "16",
+      "values": {
+        "action": "老周握着一把结实耐用的宽大旧黑伞走出来。“嗒”的一声脆响撑开大黑伞，沉稳有力地走向小满身旁。",
+        "camera": "中景正向机位，跟拍老周推伞走出并大步迈近",
+        "clipNo": "Clip 5 (4-8s)",
+        "dialogue": "（无对白）",
+        "duration": "4s",
+        "prompt": "中景，老周神色沉稳端庄，手中利落撑开一把结实厚重的修补大黑伞，迈着微瘸但坚定的步伐走向淋雨的女孩身旁，伞骨张开有力，漫天雨丝被大黑伞阻隔。",
+        "reference": "node_asset_char_laozhou, node_asset_prop_umbrella_big, node_asset_scene_alley",
+        "shotNo": "16",
+        "shotType": "中景",
+        "sound": "大黑伞利落沉闷撑开声“嗒——轰”，雨滴密集砸在黑伞厚重伞布上的宏亮敲击声"
+      }
+    },
+    {
+      "id": "row_17",
+      "shotId": "17",
+      "values": {
+        "action": "老周将大黑伞稳稳罩在小满头顶，雨滴瞬间被隔绝。小满讶异微抬头望向身旁老周。老周神色宁静温和，目光望向巷外落雨长空，没有言语。",
+        "camera": "侧仰双人近景，大黑伞入画阻断雨线，小满仰头与老周凝视侧脸形成静谧对峙",
+        "clipNo": "Clip 5 (8-14s)",
+        "dialogue": "（无对白）",
+        "duration": "6s",
+        "prompt": "双人近景，老周手持宽大黑伞稳稳为黄色雨衣小女孩小满遮蔽全身雨水，女孩讶异仰头看老人，老周神情平静安详眺望巷外烟雨，两人神态宁静，温情流淌，雨点在黑伞顶端四溅。",
+        "reference": "node_asset_char_laozhou, node_asset_char_xiaoman, node_asset_prop_umbrella_big",
+        "shotNo": "17",
+        "shotType": "正打双人近景",
+        "sound": "大黑伞完全挡住雨水后小满身上的雨声顿止，只剩头顶黑伞沉稳的敲击声，悠长深远"
+      }
+    },
+    {
+      "id": "row_18",
+      "shotId": "18",
+      "values": {
+        "action": "巷口处，小满倾斜小伞替小猫挡雨，老周撑起宽大旧伞为小满遮风挡雨。两人一猫在漫天沙沙雨声中静静伫立听雨，谁也没有再提水洼中的白纸船。",
+        "camera": "正视全景固定机位，极度对称和谐的构图，光影幽深温润",
+        "clipNo": "Clip 6 (0-7s)",
+        "dialogue": "（无对白）",
+        "duration": "7s",
+        "prompt": "静谧电影全景，雨后微雨老巷口，女孩前倾斜撑彩色小花伞替小猫和水洼中的白色纸船遮雨，身旁修伞老人撑着宽大黑伞替女孩挡雨，两伞交叠，两人一猫在沙沙细雨中静默听雨，极具人文主义诗意与温情留白。",
+        "reference": "node_asset_char_xiaoman, node_asset_char_laozhou, node_asset_char_cat, node_asset_scene_alley, node_asset_prop_boat, node_asset_prop_umbrella_small, node_asset_prop_umbrella_big",
+        "shotNo": "18",
+        "shotType": "全景",
+        "sound": "漫天沙沙舒缓的雨声包围全场，偶尔一两声清脆屋檐水滴，悠扬深邃的环境留白"
+      }
+    },
+    {
+      "id": "row_19",
+      "shotId": "19",
+      "values": {
+        "action": "镜头缓缓拉升后退，巷口静谧温情的全景与细密雨声渐隐。暮色烟雨笼罩着江南古朴老巷，全片在深邃温暖的情感余韵中落幕。",
+        "camera": "大升降摇臂/慢速拉升大全景，匀速升移后退，景深逐渐变大，最终渐隐",
+        "clipNo": "Clip 6 (7-15s)",
+        "dialogue": "（无对白）",
+        "duration": "8s",
+        "prompt": "电影级拉升大全景长镜头，镜头缓慢上升后退，烟雨蒙蒙的老巷全貌展现，湿润的青石板瓦房，雨中撑伞的老人与女孩缩成画面中央温暖的一点，暮色空灵深远，细雨渐隐，诗意定格。",
+        "reference": "node_asset_scene_alley, node_asset_char_xiaoman, node_asset_char_laozhou, node_asset_char_cat, node_asset_prop_boat",
+        "shotNo": "19",
+        "shotType": "大全景/拉升长镜头",
+        "sound": "细密沙沙的雨声慢慢平缓渐远，伴随着最后一声清脆悠远的雨滴回响渐弱，归于安宁寂静"
+      }
+    }
+  ]
+}

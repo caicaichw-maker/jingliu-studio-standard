@@ -1,0 +1,6 @@
+import type { NovelScript, NovelProduction } from '../../../../../packages/schemas/novel-authoring'
+export const sampleScript: NovelScript = { title: '两场小说样例', episodes: [{ id: 'ep-one', title: '第一集', sourceChapterIds: ['chapter-one'], scenes: [{ id: 'scene-one', title: '外 · 门口 · 夜', content: '林月推开门。\n林月：我回来了。' }, { id: 'scene-two', title: '内 · 客厅 · 夜', content: '林月把钥匙放在桌上。\n母亲：饭还热着。' }] }], selfCheck: '已覆盖所选两场，人物与对白归属保留。' }
+export const sampleProduction: NovelProduction = { assets: [{ id: 'hero', role: 'character', name: '林月', prompt: '林月，短发成年女性，中性背景全身身份参考。', referenceIds: [], voice: '成年女声，自然中音', stateVersion: '基态' }], shots: [{ id: 'shot-one', episodeId: 'ep-one', sceneIds: ['scene-one'], label: '门口归来', duration: 5, prompt: '0秒至5秒：林月推开门，说“我回来了”。', referenceIds: ['hero'] }, { id: 'shot-two', episodeId: 'ep-one', sceneIds: ['scene-two'], label: '客厅晚饭', duration: 6, prompt: '0秒至6秒：林月放下钥匙，母亲说“饭还热着”。', referenceIds: ['hero'] }], selfCheck: '两场已转为两个生成段，未生成媒体。' }
+export const sampleTarget = { model: 'catalog:test-video', label: '测试视频模型', aspect: '16:9', maxDuration: 15 }
+
+export const sampleStyle = { styleId: 'custom', styleName: '2D水墨', stylePrompt: '二维水墨动画，墨线与平涂色块，不转真人或3D。', referenceImageUrl: null }

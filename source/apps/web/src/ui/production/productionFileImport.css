@@ -1,0 +1,118 @@
+.ming-production-file-body {
+  display: flex;
+  flex-direction: column;
+  max-height: 82vh;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.ming-production-file-scroll {
+  min-height: 0;
+  padding-bottom: 20px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tc-color-border-strong) transparent;
+}
+
+.ming-production-import-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--tc-color-border-subtle);
+}
+
+.ming-production-import-target strong { font-size: 16px; }
+.ming-production-import-target > span,
+.ming-production-import-document > span,
+.ming-production-import-hint,
+.ming-production-import-section-heading > span,
+.ming-production-import-asset__copy > span,
+.ming-production-import-footer > span {
+  color: var(--tc-color-text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ming-production-import-target > span:last-child { margin-left: auto; }
+.ming-production-import-document { display: grid; gap: 6px; padding: 20px 0; }
+.ming-production-import-document > strong { font-size: 15px; }
+.ming-production-import-document > p { margin: 0; font-size: 14px; line-height: 1.6; }
+.ming-production-import-empty { padding: 20px 0; }
+
+.ming-production-file-body .novel-visual-style {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--tc-color-brand-focus);
+  border-radius: 8px;
+  background: var(--tc-color-brand-soft);
+}
+
+.ming-production-file-body .novel-visual-style__heading { flex-wrap: wrap; }
+.ming-production-file-body .novel-visual-style__title { flex: 1; min-width: 0; color: var(--tc-color-brand-text); font-size: 14px; overflow-wrap: anywhere; }
+.ming-production-file-body .novel-visual-style__choose { flex: none; min-height: 32px; padding-inline: 12px; border-color: var(--tc-color-brand); background: var(--tc-color-brand); color:var(--tc-color-on-brand); }
+.ming-production-file-body .novel-visual-style__choose:hover:enabled { border-color: var(--tc-color-brand-hover); background: var(--tc-color-brand-hover); }
+.ming-production-file-body .novel-visual-style__choose:active:enabled { border-color: var(--tc-color-brand-pressed); background: var(--tc-color-brand-pressed); }
+.ming-production-file-body .novel-visual-style:focus-within { outline: 2px solid var(--tc-color-brand-outline); outline-offset: 3px; }
+
+.ming-production-import-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ming-production-import-section-heading > strong { font-size: 14px; }
+.ming-production-import-hint { margin: 8px 0 12px; }
+.ming-production-import-asset {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--tc-color-border-subtle);
+}
+
+.ming-production-import-asset__image,
+.ming-production-import-asset__placeholder {
+  flex: none;
+  width: 64px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--tc-color-surface-inline);
+}
+
+.ming-production-import-asset__copy { display: grid; flex: 1; min-width: 0; gap: 4px; }
+.ming-production-import-asset__copy > strong { font-size: 14px; overflow-wrap: anywhere; }
+.ming-production-import-asset__copy > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ming-production-import-asset__status { flex: none; font-size: 13px; color: var(--tc-color-brand-text); }
+.ming-production-import-asset__status[data-error="true"] { color: var(--mantine-color-red-4); }
+.ming-production-import-tools { margin-top: 20px; }
+.ming-production-import-tools summary { width: fit-content; cursor: pointer; font-size: 13px; color: var(--tc-color-text-secondary); }
+.ming-production-import-tools[open] summary { margin-bottom: 12px; }
+.ming-production-import-tools summary:focus-visible { outline: 2px solid var(--tc-color-brand-focus); outline-offset: 4px; }
+.ming-production-file-body .mantine-Alert-message { overflow-wrap: anywhere; max-height: 180px; overflow: auto; }
+.ming-production-file-body .mantine-Alert-root { margin-top: 12px; }
+
+.ming-production-import-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--tc-color-border-subtle);
+}
+
+@media (max-width: 560px) {
+  .ming-production-import-target > span:last-child { width: 100%; margin-left: 0; }
+  .ming-production-import-asset { gap: 8px; }
+  .ming-production-import-asset__image,
+  .ming-production-import-asset__placeholder { width: 48px; height: 40px; }
+  .ming-production-import-footer > .mantine-Group-root { width: 100%; justify-content: flex-end; }
+}

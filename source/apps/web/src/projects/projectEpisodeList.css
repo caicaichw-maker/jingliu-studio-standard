@@ -1,0 +1,21 @@
+.project-episode-list {
+  margin-top: 8px;
+  max-height: min(52vh, 480px);
+  overflow-y: auto;
+}
+
+.project-episode-list__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.project-episode-list__row:hover,
+.project-episode-list__row:focus-visible { background: var(--mantine-color-default-hover); }
+.project-episode-list__number { flex: none; color: var(--mantine-color-dimmed); font-size: var(--mantine-font-size-xs); }
+.project-episode-list__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-episode-list__arrow { flex: none; color: var(--mantine-color-dimmed); }

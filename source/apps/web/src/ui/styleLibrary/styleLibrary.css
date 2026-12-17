@@ -1,0 +1,157 @@
+.canvas-style-library-panel-anchor {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  padding: 16px 12px 16px 82px;
+  pointer-events: none;
+}
+
+.canvas-style-library-panel-anchor .canvas-style-library-panel {
+  max-width: 100%;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  pointer-events: auto;
+  background: var(--tc-color-surface-raised, var(--mantine-color-body));
+}
+
+.style-library-panel,
+.style-library-custom-form {
+  --mantine-font-family: Inter, "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-family: var(--mantine-font-family);
+}
+
+.style-library-panel-title {
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.style-library-secondary,
+.style-library-card-meta {
+  color: var(--tc-color-text-secondary, #c5c6cf);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.style-library-custom-form .mantine-InputWrapper-label,
+.style-library-custom-form .mantine-Input-input,
+.style-library-panel-search .mantine-Input-input {
+  font-size: 14px;
+}
+
+.style-library-custom-form .mantine-Input-input::placeholder,
+.style-library-panel-search .mantine-Input-input::placeholder {
+  color: var(--tc-color-text-secondary, #c5c6cf);
+  opacity: 1;
+}
+
+.style-library-custom-form {
+  padding: 10px 12px;
+  border: 1px solid var(--tc-color-border-subtle, var(--mantine-color-default-border));
+  border-radius: 8px;
+  background: var(--tc-color-surface-inline, var(--mantine-color-body));
+}
+
+.style-library-custom-open {
+  display: flex;
+  width: 100%;
+  min-height: 24px;
+  align-items: center;
+  gap: 8px;
+  color: var(--tc-color-text-primary, var(--mantine-color-text));
+  font-size: var(--mantine-font-size-sm);
+}
+
+.style-library-custom-open:hover {
+  color: var(--mantine-color-violet-3);
+}
+
+.style-library-uploaded-image {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.style-library-uploaded-image img {
+  width: 34px;
+  height: 26px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.style-library-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  text-align: start;
+}
+
+.style-library-card-slot {
+  position: relative;
+  min-width: 0;
+}
+
+.style-library-card-preview {
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.style-library-card-title {
+  max-width: 100%;
+  color: var(--tc-color-text-primary, var(--mantine-color-text));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+}
+
+.style-library-card-delete,
+.style-library-card-edit {
+  position: absolute;
+  z-index: 1;
+  inset: 6px 6px auto auto;
+  background: var(--tc-color-surface-raised, var(--mantine-color-body));
+  color: var(--tc-color-text-primary, var(--mantine-color-text));
+}
+
+.style-library-card-delete:hover {
+  color: var(--mantine-color-red-4);
+}
+
+.style-library-card[data-disabled] {
+  opacity: .6;
+}
+
+.style-library-card-text-preview {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  padding: 8px;
+  overflow-wrap: anywhere;
+  background: var(--tc-color-surface-inline, var(--mantine-color-body));
+}
+
+.ming-home-inspiration--styles .style-library-custom-form {
+  margin-bottom: 16px;
+  max-width: 664px;
+}
+
+.ming-home-inspiration-card-slot {
+  position: relative;
+  min-width: 0;
+}
+
+.ming-home-inspiration-card-slot .ming-home-inspiration-card {
+  width: 100%;
+}
+
+.ming-home-inspiration--styles .ming-home-inspiration-card__title {
+  font-size: 15px;
+}
+
+.ming-home-inspiration--styles .ming-home-inspiration-card__source {
+  font-size: 13px;
+}

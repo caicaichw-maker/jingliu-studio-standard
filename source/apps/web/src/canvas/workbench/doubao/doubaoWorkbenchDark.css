@@ -1,0 +1,26 @@
+.dw-shots-title{margin-right:auto}
+.dw-content[data-shots-collapsed=true] .dw-shots-title{margin-right:0}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]){color-scheme:dark;--mantine-color-body:var(--jlv-canvas);--tc-color-app-bg:var(--jlv-canvas);--tc-color-app-bg-strong:var(--jlv-canvas);--tc-color-surface:var(--jlv-panel);--tc-color-surface-raised:var(--jlv-card);--tc-color-surface-subtle:var(--jlv-card);--tc-color-text-primary:var(--jlv-ink);--tc-color-text-secondary:var(--jlv-ink-2);--tc-color-text-tertiary:var(--jlv-ink-3);--tc-color-border-subtle:var(--jlv-hair);--tc-color-border-strong:var(--jlv-hair-strong);--tc-studio-surface:var(--jlv-canvas);--tc-studio-panel:var(--jlv-panel);--tc-studio-border:var(--jlv-hair)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) :is(body,#root,.app-shell-header,.app-header-overlay,.app-header,.app-shell-main,.app-shell-main-box,.tc-canvas-workspace,.tc-workspace-face--pipeline){background:var(--dw-shell-background,var(--jlv-canvas))!important;color:var(--jlv-ink)!important;border-color:var(--jlv-hair)!important}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .app-header-overlay{border-bottom-color:var(--jlv-hair)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .app-header-overlay :is(button:not(.tc-workspace-mode-tab,.tc-workspace-detach),input:not(.app-project-input__field),select:not(.canvas-episode-header__select)){color:var(--jlv-ink-2)!important;background:var(--jlv-panel)!important;border-color:var(--jlv-hair-strong)!important}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-workbench{background:var(--jlv-canvas);color:var(--jlv-ink)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) :is(.dw-native-area,.dw-native-placeholder){background:var(--jlv-canvas);color:var(--jlv-ink-2)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-workbench :is(button:not(.tc-video-hover-action),input,select){background:var(--jlv-card);border-color:var(--jlv-hair-strong);color:var(--jlv-ink-2)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-workbench button:not(.tc-video-hover-action,.dw-primary,.dw-cta):hover:enabled{background:var(--jlv-raised);border-color:var(--jlv-hair-strong);color:var(--jlv-ink)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-workbench :is(.dw-shots-collapse,.dw-shot-action){background:transparent;border:0}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) :is(.dw-shots-count,.dw-shot-footer,.dw-shot-message,.dw-list-note,.dw-empty-description,.dw-empty p){color:var(--jlv-ink-2)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-shot[data-selected=true] .dw-shot-heading{background:var(--jlv-raised)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-shot[data-selected=true] .dw-shot-name{color:var(--jlv-ink)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-workbench button.dw-shots-select-all[aria-pressed=true]{background:var(--jlv-raised);border-color:var(--jlv-accent);color:var(--jlv-ink)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-workbench .dw-shot-checkbox{accent-color:var(--jlv-accent)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-shot-list{scrollbar-color:var(--jlv-ink-3) transparent}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-shot[data-state=success] .dw-shot-status{color:var(--jlv-done)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-shot [data-error=true]{color:var(--jlv-fail)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-feedback{background:var(--jlv-raised);color:var(--jlv-ink)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-feedback[data-error=true]{background:var(--jlv-raised);color:var(--jlv-fail)}
+:is(html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) .dw-workbench :focus-visible{outline-color:var(--jlv-accent)}
+
+/* The outgoing cube face keeps its own theme after the global workbench theme clears. */
+.tc-workspace-face--pipeline[data-workbench-appearance=dark]{background:var(--jlv-canvas)}
+.tc-workspace-face--pipeline[data-workbench-appearance=light]{background:#fff}

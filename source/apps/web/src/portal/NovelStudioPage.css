@@ -1,0 +1,470 @@
+/* 小说创作室：沿用主页海报背景，三栏做成半透明磨砂“镂空”面板 */
+.ming-portal-novels .ming-home-main { overflow: hidden; }
+.ming-portal-novels .ming-home-main__content {
+  max-width: none;
+  height: 100%;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(8, 9, 11, .62) 0, rgba(8, 9, 11, .18) 120px, transparent 220px);
+}
+
+.novel-studio {
+  --novel-glass: rgba(10, 11, 13, .34);
+  --novel-glass-strong: rgba(10, 11, 13, .56);
+  --novel-line: rgba(255, 255, 255, .08);
+  --novel-line-strong: rgba(255, 255, 255, .13);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  gap: 10px;
+  color: var(--mh-text);
+}
+
+/* ---------- 顶栏 ---------- */
+.novel-studio__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 2px 8px;
+  border-bottom: 1px solid var(--novel-line);
+}
+.novel-studio__title {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.novel-studio__work-name {
+  width: min(220px, 24vw);
+  min-width: 110px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--novel-line);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .045);
+  color: var(--mh-text);
+  font-size: 13px;
+  outline: 0;
+}
+.novel-studio__work-name:focus { border-color: rgba(var(--tc-brand-rgb),.5); }
+.novel-studio__save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--mh-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.novel-studio__save::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #62d9a5;
+  box-shadow: 0 0 0 3px rgba(98, 217, 165, .12);
+}
+.novel-studio__produce,
+.novel-studio__create-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--tc-color-brand);
+  color:var(--tc-color-on-brand);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(var(--tc-brand-rgb),.22);
+}
+.novel-studio__produce:hover:not(:disabled),
+.novel-studio__create-book:hover:not(:disabled) { background: var(--tc-color-brand-hover); }
+.novel-studio__produce:disabled,
+.novel-studio__create-book:disabled {
+  background: rgba(255, 255, 255, .08);
+  color: rgba(255, 255, 255, .34);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ---------- 工具栏 ---------- */
+.novel-studio__tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  padding: 0 2px;
+}
+.novel-studio__pane-switch { display: none; gap: 4px; padding: 2px; border: 1px solid var(--novel-line); border-radius: 8px; background: rgba(255, 255, 255, .03); }
+.novel-studio__pane-switch .novel-subtle { min-height: 26px; padding: 3px 9px; font-size: 11px; border-radius: 6px; }
+.novel-studio__pane-switch .novel-subtle[aria-pressed="true"] { background: var(--tc-color-brand); color:var(--tc-color-on-brand); }
+
+/* ---------- 三栏：独立玻璃面板，中间留出海报 ---------- */
+.novel-studio__workspace {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 380px;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+}
+.novel-studio.is-outline-hidden .novel-studio__workspace { grid-template-columns: minmax(0, 1fr) 380px; }
+.novel-studio.is-outline-hidden .novel-outline { display: none; }
+
+.novel-outline,
+.novel-editor,
+.novel-conversation {
+  min-width: 0;
+  min-height: 0;
+  background: var(--novel-glass);
+  border: 1px solid var(--novel-line);
+  border-radius: 12px;
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  box-shadow: 0 18px 54px rgba(0, 0, 0, .16);
+}
+
+/* ---------- 左侧作品与章节 ---------- */
+.novel-outline {
+  overflow: auto;
+  padding: 12px 10px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #45484e transparent;
+}
+.novel-outline__work {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--novel-line);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .045);
+  color: var(--mh-text);
+  font: inherit;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+.novel-outline__new {
+  margin-top: 8px;
+  width: 100%;
+  height: 30px;
+  border: 1px dashed var(--novel-line-strong);
+  border-radius: 7px;
+  font-size: 11px;
+}
+.novel-outline__heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 8px 6px;
+  color: rgba(238, 240, 244, .46);
+  font-size: 10px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.novel-outline__count { margin-left: auto; font-size: 10px; font-weight: 400; letter-spacing: 0; }
+.novel-outline__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 34px;
+  gap: 8px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(238, 240, 244, .66);
+  text-align: left;
+  font-size: 12px;
+}
+.novel-outline__label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.novel-outline__item:hover { background: rgba(255, 255, 255, .045); color: var(--mh-text); }
+.novel-outline__item[aria-current="page"] {
+  border-color: rgba(var(--tc-brand-rgb),.30);
+  background: rgba(var(--tc-brand-rgb),.10);
+  color: #eef4ff;
+  font-weight: 600;
+}
+.novel-icon { flex: none; }
+
+/* ---------- 通用按钮 ---------- */
+.novel-icon-button,
+.novel-subtle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mh-secondary, #b0b3bb);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.novel-icon-button { width: 30px; padding: 5px; flex: none; }
+.novel-icon-button:hover,
+.novel-subtle:hover,
+.novel-subtle[aria-pressed="true"] {
+  color: var(--mh-text, #f2f3f5);
+  background: rgba(255, 255, 255, .055);
+  border-color: var(--novel-line);
+}
+
+/* ---------- 中间稿纸 ---------- */
+.novel-editor {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgba(9, 10, 12, .27);
+}
+.novel-editor__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--novel-line);
+}
+.novel-editor__kind { margin-left: 4px; color: rgba(238, 240, 244, .52); font-size: 11px; }
+.novel-editor__spacer { flex: 1; }
+.novel-editor__paper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  max-width: 760px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(24px, 3.6vw, 46px) clamp(18px, 4vw, 48px) 18px;
+}
+.novel-editor__title {
+  display: block;
+  width: 100%;
+  padding: 0 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mh-text);
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em;
+  outline: 0;
+}
+.novel-editor__body {
+  display: block;
+  flex: 1;
+  min-height: 200px;
+  width: 100%;
+  resize: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(238, 240, 244, .92);
+  font-size: 15.5px !important;
+  line-height: 1.92;
+  outline: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #45484e transparent;
+}
+.novel-editor__body::placeholder { color: rgba(238, 240, 244, .34); }
+.novel-editor__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  padding: 0 16px;
+  border-top: 1px solid var(--novel-line);
+  color: rgba(238, 240, 244, .38);
+  font-size: 11px;
+}
+.novel-editor__hint { margin-left: auto; }
+.novel-editor__wordcount { font-variant-numeric: tabular-nums; }
+
+/* ---------- 右侧写作助手 ---------- */
+.novel-conversation {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--novel-glass);
+}
+.novel-conversation__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--novel-line);
+}
+.novel-conversation__heading { min-width: 0; }
+.novel-conversation__title { margin: 0 0 2px; font-size: 13px; font-weight: 600; }
+.novel-conversation__scope { color: var(--mh-secondary); font-size: 11px; }
+.novel-conversation__sessions {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(238, 240, 244, .48);
+  font: inherit;
+  font-size: 10px;
+  outline: 0;
+}
+.novel-conversation__messages {
+  flex: 1;
+  min-height: 100px;
+  overflow: auto;
+  padding: 12px 12px 14px;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: #45484e transparent;
+}
+.novel-message {
+  margin: 0 0 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--novel-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .025);
+}
+.novel-message.is-user {
+  margin-left: 28px;
+  border-color: rgba(var(--tc-brand-rgb),.22);
+  background: rgba(var(--tc-brand-rgb),.10);
+}
+.novel-message__author {
+  margin-bottom: 6px;
+  color: rgba(238, 240, 244, .42);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.novel-message__text { color: rgba(238, 240, 244, .86); font-size: 13px; line-height: 1.78; }
+.novel-message__text p { margin: 0 0 10px; }
+.novel-message__text p:last-child { margin-bottom: 0; }
+.novel-message.is-user .novel-message__text { padding: 0; background: transparent; }
+.novel-message__draft { margin-top: 10px; padding: 10px 0 0; border-top: 1px solid var(--novel-line); }
+.novel-message__summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; cursor: pointer; font-size: 12px; }
+.novel-message__draft-title { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.novel-message__receipt { margin-left: auto; color: var(--mh-secondary); font-size: 10px; }
+.novel-message__draft-body,
+.novel-history__body { max-height: 280px; overflow: auto; white-space: pre-wrap; font: inherit; font-size: 12px; line-height: 1.75; }
+.novel-conversation__empty { padding: 30px 4px; }
+.novel-conversation__empty-title { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.novel-conversation__empty-text,
+.novel-conversation__status,
+.novel-conversation__recovery-text { color: rgba(238, 240, 244, .46); font-size: 12px; line-height: 1.7; }
+.novel-conversation__composer { padding: 10px; border-top: 1px solid var(--novel-line); }
+
+/* 输入区统一成小M新 composer 的观感 */
+.novel-conversation .ming-home-composer {
+  padding: 10px;
+  border: 1px solid var(--novel-line);
+  border-radius: 10px;
+  background: rgba(10, 11, 13, .42);
+}
+.novel-conversation .ming-home-composer:focus-within { border-color: rgba(var(--tc-brand-rgb),.38); }
+.novel-conversation .ming-home-composer__body { gap: 10px; min-height: 54px; }
+.novel-conversation .ming-home-composer__attach {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border: 1px solid #3b3f47;
+  border-radius: 8px;
+  background: #2a2d33;
+  color: #e8ebf1;
+  transform: none;
+}
+.novel-conversation .ming-home-composer__attach:hover { background: #34383f; }
+.novel-conversation .ming-home-composer__writing { min-width: 0; }
+.novel-conversation .ming-home-composer__input {
+  min-height: 40px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  padding: 2px 0;
+}
+.novel-conversation .ming-home-composer__toolbar { gap: 6px; padding-top: 4px; }
+.novel-conversation .ming-home-composer__mode { width: auto; margin: 0; font-size: 10px; color: rgba(238, 240, 244, .48); }
+.novel-conversation .ming-home-model .tc-model-control__trigger { max-width: 150px; height: 28px; font-size: 11px; }
+.novel-conversation .ming-home-composer__tool { width: 28px; height: 28px; border-radius: 6px; background: transparent; }
+.novel-conversation .ming-home-composer__tool:hover { background: rgba(255, 255, 255, .06); }
+/* 小说输入区不使用语音 */
+.novel-conversation .ming-home-composer__toolbar button[aria-label="语音输入"],
+.novel-conversation .ming-home-composer__toolbar button[aria-label="停止语音输入"] { display: none; }
+.novel-conversation .ming-home-composer__send {
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tc-color-brand);
+  color:var(--tc-color-on-brand);
+}
+.novel-conversation .ming-home-composer__send:hover:enabled { background: var(--tc-color-brand-hover); }
+.novel-conversation .ming-home-composer__send:disabled { background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .32); opacity: 1; }
+
+/* ---------- 其他状态 ---------- */
+.novel-error { color: var(--mh-error, #ffaaa8); margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+.novel-studio__error { display: flex; align-items: center; gap: 12px; }
+.novel-studio__empty { display: flex; flex: 1; align-items: center; justify-content: center; flex-direction: column; padding: 24px; text-align: center; }
+.novel-studio__empty-icon { color: var(--mh-secondary); }
+.novel-studio__empty-title { margin: 20px 0 10px; font-size: 22px; font-weight: 600; }
+.novel-studio__empty-text { color: var(--mh-secondary); margin: 0 0 22px; font-size: 13px; }
+.novel-history__item { padding: 14px 0; border-bottom: 1px solid var(--novel-line); }
+.novel-history__name { font-weight: 600; }
+.novel-history__meta, .novel-history__empty { color: var(--mantine-color-dimmed); font-size: 12px; }
+.novel-studio :is(textarea, .novel-outline, .novel-conversation__messages) { scrollbar-width: thin; scrollbar-color: #45484e transparent; }
+
+@media (max-width: 1400px) {
+  .novel-studio__workspace { grid-template-columns: 220px minmax(0, 1fr) 340px; }
+  .novel-studio.is-outline-hidden .novel-studio__workspace { grid-template-columns: minmax(0, 1fr) 340px; }
+  .ming-portal-novels .ming-home-main__content { padding: 14px 12px; }
+}
+@media (max-width: 1120px) {
+  .novel-studio__pane-switch { display: flex; }
+  .novel-studio__workspace { grid-template-columns: 200px minmax(0, 1fr); }
+  .novel-studio.is-outline-hidden .novel-studio__workspace { grid-template-columns: minmax(0, 1fr); }
+  .novel-studio.is-pane-editor .novel-conversation,
+  .novel-studio.is-pane-chat .novel-editor { display: none; }
+}
+@media (max-width: 640px) {
+  .ming-portal-novels .ming-home-main__content { padding: 12px 8px; }
+  .novel-studio__header { gap: 8px; }
+  .novel-studio__title { font-size: 16px; }
+  .novel-studio__work-name { width: 100%; order: 3; }
+  .novel-studio__save { font-size: 10px; }
+  .novel-studio__produce { height: 30px; padding: 0 9px; font-size: 11px; }
+  .novel-studio__workspace { grid-template-columns: minmax(0, 1fr); overflow: auto; }
+  .novel-outline { max-height: 210px; }
+  .novel-editor, .novel-conversation { min-height: 460px; }
+  .novel-editor__paper { padding: 22px 14px 10px; }
+  .novel-editor__hint { display: none; }
+  .novel-editor__title { font-size: 20px !important; }
+}
+
+/* 正文/标题聚焦时只用细蓝线，不用浏览器默认的白色粗框 */
+.novel-editor__body:focus,
+.novel-editor__body:focus-visible,
+.novel-editor__title:focus,
+.novel-editor__title:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, .24) !important;
+  outline-offset: -1px;
+  border: 0 !important;
+  box-shadow: none;
+}

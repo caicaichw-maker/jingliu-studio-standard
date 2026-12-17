@@ -1,0 +1,93 @@
+.ming-home-sidebar__footer { margin-top: auto; padding-top: 24px; }
+.ming-home-sidebar__settings { width: 100%; border: 0; background: transparent; text-align: left; }
+.novel-skill-popover__title { font-size: 14px; font-weight: 600; }
+.novel-skill-popover__empty { margin: 10px 0 0; color: var(--mantine-color-dimmed); font-size: 13px; line-height: 1.7; }
+.ming-project-library .ming-home-main__content { max-width: none; min-height: 100%; padding: 28px 20px 32px; }
+.ming-project-library .canvas-hub-main { padding: 0; min-height: 0; }
+.ming-project-library .neo-portal-footer { margin-top: 28px; }
+@media (max-width: 760px) { .ming-project-library .ming-home-main__content { padding: 24px 12px 28px; } }
+
+.ming-portal-styles .ming-home-main__content { max-width: none; padding: 32px 28px; }
+.ming-portal-prompts .ming-home-main { overflow-y: auto; }
+.ming-portal-prompts .ming-home-main__content { height: 100%; max-width: none; padding: 0; }
+.ming-portal-prompts .prompt-library-page { background: transparent; }
+.ming-portal-prompts .prompt-library-page__content { width: min(1560px, calc(100% - 40px)); min-height: 0; padding: 32px 0 40px; }
+.ming-portal-prompts .prompt-library-page__toolbar { top: 12px; }
+.ming-portal-prompts .prompt-library-page__intro { grid-template-columns: minmax(0, 1fr); gap: 20px; min-height: 0; }
+@media (max-width: 760px) {
+  .ming-portal-styles .ming-home-main__content { padding: 24px 12px; }
+  .ming-portal-prompts .prompt-library-page__content { width: calc(100% - 24px); }
+}
+
+.ming-neural-workspace--directory {
+  --directory-gutter: clamp(16px, 2.4vw, 40px);
+  --directory-top: clamp(20px, 3vh, 36px);
+}
+.ming-neural-workspace--directory .ming-home-main__content {
+  width: 100%;
+  max-width: 1720px;
+  height: auto;
+  padding: var(--directory-top) var(--directory-gutter) 36px;
+}
+.ming-neural-workspace--directory :is(.canvas-hub-title, .ming-home-section-title, .character-prompt-library-page__title) {
+  margin: 0;
+  color: #eceaf2;
+  font-size: clamp(22px, 1.85vw, 29px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ming-project-library .canvas-hub-toolbar {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.ming-project-library .canvas-hub-toolbar__right { flex-wrap: wrap; }
+.ming-portal-styles .ming-home-inspiration__grid.is-expanded {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 16px;
+}
+.ming-portal-styles .ming-home-inspiration-card-slot .ming-home-inspiration-card {
+  width: 100%;
+  height: auto;
+}
+.ming-portal-styles .ming-home-inspiration-card-slot .ming-home-inspiration-card__visual {
+  aspect-ratio: 3 / 2;
+  height: auto;
+}
+.ming-portal-styles .ming-home-inspiration-card__caption { padding: 12px 14px; }
+.ming-portal-styles .ming-home-inspiration-card-slot .ming-home-inspiration-card__title { font-size: 15px; }
+.ming-portal-styles .ming-home-inspiration-card__badge { display: none; }
+.ming-portal-styles .ming-home-inspiration--styles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 18px 12px;
+  margin-top: 0;
+}
+.ming-portal-styles .ming-home-section-heading { margin: 0; }
+.ming-portal-styles .ming-home-inspiration--styles .style-library-custom-form { margin: 0; }
+.ming-portal-styles .style-library-custom-form:has(.style-library-custom-open) { align-self: center; }
+.ming-portal-styles .style-library-custom-open { padding-inline: 14px; }
+.ming-portal-styles .style-library-custom-form:not(:has(.style-library-custom-open)),
+.ming-portal-styles .ming-home-inspiration__panel { grid-column: 1 / -1; width: 100%; }
+.ming-portal-prompts .character-prompt-library-page { max-width: none; padding: 0; }
+.ming-portal-prompts .character-prompt-composer { padding: 18px 0 0; }
+.ming-portal-prompts .character-prompt-composer__layout {
+  align-items: start;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 30px);
+  overflow: visible;
+}
+.ming-portal-prompts .character-prompt-composer__selection {
+  padding: clamp(14px, 1.5vw, 24px);
+  border: 1px solid var(--mh-line);
+  border-radius: 10px;
+  background: #17161c;
+  gap: 14px;
+}
+.ming-portal-prompts .character-prompt-composer__entry-title { font-size: 14px; }
+.ming-portal-prompts .character-prompt-composer__entries { max-height: clamp(280px, 57vh, 760px); }
+@media (max-width: 740px) {
+  .ming-portal-prompts .character-prompt-composer__layout { grid-template-columns: minmax(0, 1fr); }
+  .ming-portal-prompts .character-prompt-composer__entries { max-height: min(32vh, 260px); }
+  .ming-portal-styles .ming-home-inspiration__grid.is-expanded { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}

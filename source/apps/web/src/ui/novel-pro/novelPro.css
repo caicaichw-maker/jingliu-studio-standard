@@ -1,0 +1,33 @@
+.novel-pro-panel{min-width:0}
+.novel-pro-panel .ming-production-edit>summary,.novel-pro-asset>summary{color:var(--tc-color-brand-text);cursor:pointer;padding-block:7px;font-size:13px;line-height:1.6}
+.novel-pro-asset{margin-block:8px}
+.novel-pro-asset>summary:focus-visible{outline:2px solid var(--tc-color-brand-text);outline-offset:2px}
+.novel-pro-markdown{font-size:14px;line-height:1.75;overflow-wrap:anywhere;min-width:0;max-width:75ch}
+.novel-pro-markdown table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-size:13px}
+.novel-pro-markdown th,.novel-pro-markdown td{padding:8px;border:1px solid var(--tc-color-border);vertical-align:top}
+.novel-pro-markdown pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.novel-pro-markdown h1,.novel-pro-markdown h2,.novel-pro-markdown h3{line-height:1.5;margin-block:20px 8px;font-size:16px}
+.novel-pro-replies [role=status]{color:var(--tc-color-text-secondary);font-size:13px;line-height:1.7}
+.novel-pro-live-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.75}
+.novel-pro-stepbar,.novel-pro-summary-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.novel-pro-stepbar .ming-production-steps{flex:1;min-width:0}
+.novel-pro-stepbar .ming-production-steps li{padding:4px 6px}
+.novel-pro-summary-row{font-size:13px;line-height:1.6}
+.novel-pro-summary-row .mantine-Button-root{flex:none}
+.novel-pro-truncate{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.novel-pro-panel .novel-visual-style--compact{padding:0;margin:0;gap:0;background:transparent;border:0}
+.novel-pro-panel .novel-visual-style--compact .novel-visual-style__heading{margin:0;min-height:30px}
+.novel-pro-editor{display:flex;flex-direction:column;gap:14px;min-width:0}
+.novel-pro-editor .mantine-Textarea-input{line-height:1.7}
+.novel-pro-editor .production-muted{font-size:12px;line-height:1.6;color:var(--tc-color-text-secondary)}
+.novel-pro-editor>details>summary{cursor:pointer;color:var(--tc-color-brand-text);font-size:13px}
+.novel-pro-notes,.novel-pro-review-notes{font-size:13px;line-height:1.75;overflow-wrap:anywhere;color:var(--tc-color-text-secondary)}
+.novel-pro-notes li,.novel-pro-review-notes li{margin-block:8px}
+.novel-pro-review-notes summary{cursor:pointer;color:var(--tc-color-brand-text)}
+.novel-pro-storyboard-overview{margin:14px 0 20px;font-size:14px}
+.novel-pro-storyboard-overview>summary{cursor:pointer;color:var(--tc-color-brand-text);line-height:1.6}
+.novel-pro-shot{min-width:0;padding:22px 0;border-top:1px solid var(--tc-color-border,#3e4044)}
+.novel-pro-shot-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px}
+.novel-pro-shot-heading h4{margin:0;font-size:15px;font-weight:600;line-height:1.6}
+.novel-pro-shot-heading>span{color:var(--tc-color-text-secondary);font-size:13px;white-space:nowrap}
+.novel-pro-shot-prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8}

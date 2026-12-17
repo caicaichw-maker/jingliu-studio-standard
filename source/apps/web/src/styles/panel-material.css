@@ -1,0 +1,201 @@
+/* Shared by the web workbench and the separate native account renderer. */
+/* Oii Matte Obsidian + Hot Magenta (#F03CBF) + Neon Lime micro-accent (#C4F448) */
+:root {
+  --jlv-canvas:#111111;
+  --jlv-panel:#161616;
+  --jlv-card:#1F1F1F;
+  --jlv-popover:#222226;
+  --jlv-tile:#1A1A1E;
+  --jlv-raised:#28282D;
+  --jlv-active:#333338;
+  --jlv-inset:#131316;
+  --jlv-hair:rgb(255 255 255 / 6.5%);
+  --jlv-hair-strong:rgb(255 255 255 / 13%);
+  --jlv-ink:#FFFFFF;
+  --jlv-ink-2:rgb(255 255 255 / 86%);
+  --jlv-ink-3:rgb(255 255 255 / 56%);
+  --jlv-ink-4:rgb(255 255 255 / 34%);
+  --jlv-accent:#F03CBF;
+  --jlv-accent-hover:#FF55CC;
+  --jlv-accent-pressed:#D62CA7;
+  --jlv-accent-ink:#FFFFFF;
+  --jlv-accent-soft:#3E002C;
+  --jlv-accent-soft-ink:#FF9EE4;
+  --jlv-accent-ring:rgb(240 60 191 / 46%);
+  --jlv-accent-glow:rgb(240 60 191 / 22%);
+  --jlv-selection-edge:rgb(240 60 191 / 52%);
+  --jlv-run:#FF9EE4;
+  --jlv-run-dot:#F03CBF;
+  --jlv-done:#C4F448;
+  --jlv-done-bg:#243200;
+  --jlv-fail:#FF6B7A;
+  --jlv-fail-bg:#3A1219;
+  --jlv-idle:rgb(255 255 255 / 56%);
+  --jlv-disabled-ink:rgb(255 255 255 / 34%);
+  --jlv-frame-upper:#1C1C20;
+  --jlv-frame-lower:#131316;
+  --jlv-dot-grid:rgb(255 255 255 / 8.5%);
+}
+
+:root[data-workbench-palette=charcoal] {
+  --jlv-canvas:#141414;
+  --jlv-panel:#262626;
+  --jlv-card:#303030;
+  --jlv-popover:#2c2c30;
+  --jlv-tile:#2a2a2d;
+  --jlv-raised:#3b3b3b;
+  --jlv-active:#424247;
+  --jlv-inset:#1d1d1d;
+  --jlv-hair:rgb(255 255 255 / 5%);
+  --jlv-hair-strong:rgb(255 255 255 / 12%);
+  --jlv-ink:#E6E6E6;
+  --jlv-ink-2:rgb(230 230 230 / 85%);
+  --jlv-ink-3:rgb(230 230 230 / 58%);
+  --jlv-ink-4:rgb(230 230 230 / 38%);
+}
+
+html[data-workbench-glass][data-workbench-palette=charcoal] {
+  --jl-glass-tint:#141414;
+  --jl-glass-edge:rgb(255 255 255 / 3%);
+}
+
+html[data-workbench-glass][data-workbench-palette=charcoal] :where(body.embedded-workbench,.dw-cut-workbench) {
+  --jl-panel:#262626;
+  --jl-glass-top:#303030;
+  --jl-gallery-card:#303030;
+}
+
+:root[data-workbench-palette=charcoal] .accounts .topbar,
+html[data-workbench-glass][data-workbench-palette=charcoal] body.embedded-workbench .workspace > .accounts .topbar {
+  background:#303030 !important;
+  border-bottom:1px solid #1b1b1c !important;
+}
+
+/* Unified Light theme tokens for both native account rail and web workbench. */
+:where(body.embedded-workbench,.dw-cut-workbench) {
+  --jl-base:#F2F3F6;
+  --jl-panel:#FFFFFF;
+  --jl-panel-radius:16px;
+  --jl-card:#F6F7F9;
+  --jl-popover:#FFFFFF;
+  --jl-edge:rgb(15 23 42 / 8%);
+  --jl-top:#FFFFFF;
+  --jl-dot-grid:rgb(15 23 42 / 7%);
+}
+
+:is(html[data-workbench-appearance=dark],html[data-ming-workbench=dark],.tc-workspace-face--pipeline[data-workbench-appearance=dark]) :where(body.embedded-workbench,.dw-cut-workbench) {
+  --jl-base:var(--jlv-canvas);
+  --jl-panel:var(--jlv-panel);
+  --jl-panel-radius:16px;
+  --jl-card:var(--jlv-card);
+  --jl-popover:var(--jlv-popover);
+  --jl-edge:var(--jlv-hair);
+  --jl-top:var(--jlv-panel);
+  --jl-dot-grid:var(--jlv-dot-grid);
+  --jl-generation-light:var(--jlv-run);
+  --jl-account-silver:var(--jlv-ink-2);
+}
+
+/* Independent window shell: crisp matte surface with 16px rounded frame (no muddy haze). */
+html[data-workbench-glass] {
+  --dw-shell-background:var(--jl-base);
+  --jl-glass-tint:#111111;
+  --jl-glass-panel-opacity:100%;
+  --jl-glass-edge:var(--jlv-hair);
+  --jl-glass-radius:16px;
+  background:transparent !important;
+}
+html[data-workbench-glass]:is([data-workbench-appearance=light],[data-ming-workbench=light]) {
+  --jl-glass-tint:#F2F3F6;
+  --jl-glass-edge:rgb(15 23 42 / 8%);
+}
+html[data-workbench-glass]:is([data-workbench-appearance=dark],[data-ming-workbench=dark]) :where(body.embedded-workbench,.dw-cut-workbench) {
+  --jl-panel:#161616;
+  --jl-glass-panel-opacity:100%;
+  --jl-glass-top:#161616;
+  --jl-glass-muted:var(--jlv-ink-3);
+  --jl-gallery-card:#1F1F1F;
+  --jl-empty-frame-opacity:100%;
+}
+html[data-workbench-glass] body.tc-detached-workbench,
+html[data-workbench-glass] body.embedded-workbench,
+html[data-workbench-glass] body.embedded-workbench .workspace {
+  background:var(--jl-glass-tint) !important;
+}
+html[data-workbench-glass] body.tc-detached-workbench > .tc-workspace-face--pipeline {
+  --dw-shell-background:var(--jl-glass-tint);
+  background:var(--jl-glass-tint) !important;
+  overflow:hidden;
+}
+html[data-workbench-glass] .tc-detached-toolbar { border-radius:0; }
+html[data-workbench-glass][data-ming-workbench=dark] .tc-detached-toolbar {
+  background:#111111;
+  color:var(--jlv-ink);
+  border-bottom:1px solid var(--jlv-hair);
+}
+html[data-workbench-glass][data-ming-workbench=light] .tc-detached-toolbar {
+  background:#F2F3F6;
+  color:#111318;
+  border-bottom:1px solid rgb(15 23 42 / 7%);
+}
+html[data-workbench-glass] .dw-workbench.dw-cut-workbench,
+html[data-workbench-glass] .dw-cut-workbench .dw-content,
+html[data-workbench-glass] .dw-cut-workbench .dw-rail-fallback:empty {
+  background:var(--jl-glass-tint);
+}
+html[data-workbench-glass] .dw-cut-workbench :is(.dw-center-pane,.dw-shots),
+html[data-workbench-glass] body.embedded-workbench .workspace > .accounts {
+  background:var(--jl-panel) !important;
+  box-sizing:border-box;
+  border:1px solid var(--jl-glass-edge) !important;
+  border-radius:var(--jl-glass-radius);
+  outline:0;
+  overflow:hidden;
+}
+html[data-workbench-glass] .dw-cut-workbench .dw-center-pane {
+  background-color:var(--jl-panel) !important;
+  background-image:radial-gradient(var(--jl-dot-grid) 1px, transparent 1px) !important;
+  background-size:21px 21px !important;
+}
+html[data-workbench-glass] :is(.dw-workbench-top,.dw-shots .dw-shots-heading),
+html[data-workbench-glass] body.embedded-workbench .workspace > .accounts .topbar {
+  background:var(--jl-panel) !important;
+}
+html[data-workbench-glass] .dw-cut-workbench .dw-rail-fallback:empty { outline:0; }
+
+@media (forced-colors: none) {
+  /* 全站统一 6px 悬停显隐细滚动条（平时隐藏，鼠标移入左侧账号区显柔灰，移到滑块上再提亮） */
+  :is(.accounts .account-list, .accounts .generating-accounts, .accounts #management, .dw-center-pane .dw-grid-scroll, .dw-shots .dw-shot-list) {
+    --jl-scroll-reveal:rgb(255 255 255 / 22%);
+    --jl-scroll-hover:rgb(255 255 255 / 42%);
+    scrollbar-width:auto !important;
+    scrollbar-color:auto !important;
+  }
+  :is([data-workbench-appearance=light],[data-ming-workbench=light]) :is(.accounts .account-list, .accounts .generating-accounts, .accounts #management, .dw-center-pane .dw-grid-scroll, .dw-shots .dw-shot-list) {
+    --jl-scroll-reveal:rgb(15 23 42 / 22%);
+    --jl-scroll-hover:rgb(15 23 42 / 38%);
+  }
+  :is(.accounts .account-list, .accounts .generating-accounts, .accounts #management)::-webkit-scrollbar {
+    width:6px; height:6px;
+  }
+  :is(.accounts .account-list, .accounts .generating-accounts, .accounts #management)::-webkit-scrollbar-button {
+    display:none; width:0; height:0;
+  }
+  :is(.accounts .account-list, .accounts .generating-accounts, .accounts #management)::-webkit-scrollbar-track {
+    background:transparent; border:0; box-shadow:none; margin:10px 0;
+  }
+  :is(.accounts .account-list, .accounts .generating-accounts, .accounts #management)::-webkit-scrollbar-thumb {
+    border:1px solid transparent;
+    background-clip:content-box;
+    border-radius:99px;
+    background-color:transparent;
+  }
+  .accounts:hover :is(.account-list, .generating-accounts, #management)::-webkit-scrollbar-thumb,
+  :is(.accounts .account-list, .accounts .generating-accounts, .accounts #management):hover::-webkit-scrollbar-thumb {
+    background-color:var(--jl-scroll-reveal);
+  }
+  :is(.accounts .account-list, .accounts .generating-accounts, .accounts #management)::-webkit-scrollbar-thumb:hover,
+  :is(.accounts .account-list, .accounts .generating-accounts, .accounts #management)::-webkit-scrollbar-thumb:active {
+    background-color:var(--jl-scroll-hover);
+  }
+}

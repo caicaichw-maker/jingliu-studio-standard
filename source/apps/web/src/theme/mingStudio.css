@@ -1,0 +1,57 @@
+:root {
+  --tc-color-text-placeholder: #aaa5b4;
+  --tc-color-brand: #a987f0;
+  --tc-color-brand-hover: #b798f6;
+  --tc-color-brand-pressed: #9c77e1;
+  --tc-color-on-brand: #1c122d;
+  --tc-color-brand-text: #c2b0ed;
+  --tc-color-brand-focus: #aa91d9;
+  --tc-color-brand-soft: #292334;
+  --tc-color-brand-soft-hover: #373042;
+  --tc-color-brand-outline: rgba(170,145,217,.46);
+  --tc-brand-rgb: 169,135,240;
+  --tc-edge-idle: #70667e;
+  --tc-edge-selected: #aa91d9;
+  --tc-edge-running: #bba4e6;
+  --tc-edge-signal: #e5d9fb;
+  --tc-color-accent-blue: var(--tc-color-brand-focus);
+  --tc-color-accent-cyan: var(--tc-color-brand-text);
+  --tc-color-success: #76b99b;
+  --tc-color-warning: #d5ae6a;
+  --tc-color-danger: #db818d;
+  --tc-color-info: #adaab5;
+  --tc-color-workflow-trigger: #c2b0ed;
+  --tc-color-workflow-source: #b2a6ca;
+  --tc-color-workflow-agent: #aa91d9;
+  --tc-color-workflow-media: #b9a6d7;
+  --tc-color-workflow-skill: #b6a2d0;
+  --tc-color-workflow-tool: #a99bbd;
+  --tc-color-workflow-control: #b8a9d4;
+  --tc-color-workflow-artifact: #c4b4dc;
+  --tc-color-workflow-delivery: #b9aecb;
+}
+:root[data-mantine-color-scheme='dark'] {
+  --canvas-node-border-selected: var(--tc-color-brand-outline);
+  --canvas-io-border-selected: var(--tc-color-brand-focus);
+  --canvas-node-action-primary-bg: var(--tc-color-brand-soft);
+  --canvas-node-action-primary-hover-bg: var(--tc-color-brand-soft-hover);
+  --canvas-node-action-primary-text: var(--tc-color-brand-text);
+  --tc-run-accent-icon: var(--tc-color-brand-text);
+  --tc-run-accent-line: var(--tc-color-brand-focus);
+  --mantine-color-anchor: var(--tc-color-brand-text);
+}
+::selection { background:var(--tc-color-brand-soft-hover); color:#f4effb; }
+:where(input,textarea,[contenteditable='true']) { caret-color:var(--tc-color-brand-text); }
+:where(button,a,input,select,textarea,[role='button']):focus-visible { outline-color:var(--tc-color-brand-focus); }
+.ming-home .ming-home-primary,
+.ming-home .ming-home-composer__send:enabled,
+.ming-home-sidebar__create { background:var(--tc-color-brand); color:var(--tc-color-on-brand); }
+.ming-home .ming-home-primary:hover:not(:disabled),
+.ming-home .ming-home-composer__send:hover:enabled,
+.ming-home-sidebar__create:hover:not(:disabled) { background:var(--tc-color-brand-hover); }
+.tc-workspace-mode-tab[data-active='true'],
+.app-header-actions .tc-workspace-mode-tab[data-active='true'] { background:var(--tc-color-brand-soft); color:var(--tc-color-brand-text); box-shadow:none; }
+.tc-workspace-mode-tab[data-active='true']:hover { background:var(--tc-color-brand-soft-hover); color:var(--tc-color-brand-text); }
+@media(prefers-reduced-motion:reduce) { .tc-edge-signal { display:none; } }
+
+:where(input,textarea)::placeholder { color:var(--tc-color-text-placeholder); opacity:1; }

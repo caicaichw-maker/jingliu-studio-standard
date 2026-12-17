@@ -1,0 +1,16 @@
+node_modules/
+.pnpm-store/
+dist/
+build/
+out/
+.vite/
+*.log
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.pem
+*.key
+*.enc
+.DS_Store
+Thumbs.db

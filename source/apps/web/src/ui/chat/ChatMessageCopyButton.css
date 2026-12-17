@@ -1,0 +1,20 @@
+.tc-ai-chat-bubble__copy {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+  color: var(--tc-color-text-secondary);
+}
+
+.tc-ai-chat-bubble--user .tc-ai-chat-bubble__copy {
+  color: inherit;
+}
+
+.tc-ai-chat-bubble__copy-button {
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.tc-ai-chat-bubble__copy-button:hover {
+  color: inherit;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}

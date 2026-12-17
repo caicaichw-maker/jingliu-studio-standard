@@ -1,0 +1,25 @@
+/* Shared by the Studio renderer and the independent account window. */
+:root {
+  --jl-dialog-shell: #232528;
+  --jl-dialog-paper: #292b2e;
+  --jl-dialog-raised: #303236;
+  --jl-dialog-hover: #393c41;
+  --jl-dialog-edge: #404144;
+  --jl-dialog-field-edge: #515358;
+  --jl-dialog-heading: #dededb;
+  --jl-dialog-text: #d1d0ca;
+  --jl-dialog-muted: #afb1b5;
+  --jl-dialog-accent: #f03cbf;
+  --jl-dialog-accent-hover: #ff55cc;
+  --jl-dialog-highlight: #efadd8;
+  --jl-dialog-selected: #462f40;
+  --jl-dialog-success: #c4f448;
+  --jl-dialog-danger: #ff8994;
+  --jl-dialog-dim: rgb(10 10 16 / 60%);
+  --jl-dialog-shadow: 0 24px 64px rgb(0 0 0 / 42%);
+  --jl-dialog-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --jl-dialog-title-size: 17px;
+  --jl-dialog-body-size: 14px;
+  --jl-dialog-field-size: 15px;
+  --jl-dialog-note-size: 13px;
+}

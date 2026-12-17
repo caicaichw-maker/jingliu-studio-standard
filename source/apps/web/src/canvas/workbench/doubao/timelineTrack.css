@@ -1,0 +1,121 @@
+.dw-playback-controls {
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center;
+  padding:4px 10px; min-height:42px; background:var(--dw-panel); border-bottom:1px solid var(--dw-line);
+}
+.dw-playback-controls > div { justify-self:end; }
+.dw-playback-controls output { font-size:12px; font-variant-numeric:tabular-nums; color:var(--dw-text); white-space:nowrap; }
+.dw-playback-controls output span { color:var(--dw-muted); padding-inline:3px; }
+.dw-tool-wrap { display:inline-flex; position:relative; flex:none; }
+.dw-workbench.dw-cut-workbench button.dw-icon-tool {
+  width:34px; height:34px; padding:0; min-height:34px; border:1px solid transparent; border-radius:5px; background:transparent;
+}
+.dw-workbench.dw-cut-workbench button.dw-icon-tool:disabled { color:var(--dw-disabled-text); opacity:.65; }
+.dw-playback-controls .dw-review-transport { display:flex; gap:3px; justify-self:center; align-items:center; }
+.dw-review-transport > :nth-child(2) button.dw-icon-tool { background:var(--dw-raised); border-color:var(--dw-line); }
+.dw-editor-heading > svg { color:var(--dw-muted); flex:none; }
+.dw-editor-heading > span:not(.dw-editor-duration) { color:var(--dw-text); }
+.dw-icon-group { display:flex; align-items:center; gap:2px; }
+.dw-icon-group + .dw-icon-group { padding-inline-start:6px; border-inline-start:1px solid var(--dw-line); }
+.dw-track-zoom { margin-inline-start:auto; }
+.dw-timeline-tools { position:relative; gap:4px 8px; padding-block:4px; }
+.dw-review-more summary { list-style:none; cursor:pointer; display:grid; place-items:center; width:32px; height:30px; color:var(--dw-muted); border-radius:5px; }
+.dw-review-more summary::-webkit-details-marker { display:none; }
+.dw-review-more[open] summary,.dw-review-more summary:hover { background:var(--dw-raised); color:var(--dw-text); }
+.dw-review-edit-tools { position:absolute; bottom:calc(100% + 4px); left:6px; max-width:calc(100% - 12px); z-index:8;
+  display:flex; flex-wrap:wrap; gap:4px; padding:6px; border:1px solid var(--dw-line); border-radius:8px; background:var(--dw-panel); box-shadow:0 4px 16px #0003; }
+.dw-workbench.dw-cut-workbench .dw-review-join { gap:5px; min-height:28px; }
+.dw-timeline-tools label { min-height:26px; }
+.dw-timeline-tools .dw-tool-wrap::after,.dw-playback-controls .dw-tool-wrap::after {
+  content:attr(data-tip); position:absolute; z-index:5; bottom:calc(100% + 4px); left:50%; transform:translateX(-50%);
+  padding:4px 7px; border-radius:4px; background:var(--dw-raised); border:1px solid var(--dw-line);
+  color:var(--dw-text); font-size:11px; white-space:nowrap; pointer-events:none; visibility:hidden;
+}
+.dw-tool-wrap:hover::after,.dw-tool-wrap:focus-within::after { visibility:visible; }
+.dw-timeline { position:relative; overflow:visible; min-height:152px; gap:3px; flex-shrink:0; }
+.dw-axis-scroll {
+  flex:1; min-height:103px; overflow:auto hidden; padding:2px 58px 5px 12px; scrollbar-width:thin;
+  background:var(--dw-panel); border-top:1px solid var(--dw-line);
+  border-radius:0 0 var(--dw-panel-radius) var(--dw-panel-radius);
+}
+.dw-axis { position:relative; display:flex; flex-direction:column; min-height:98px; height:100%; }
+.dw-ruler { position:relative; flex:0 0 29px; touch-action:none; cursor:ew-resize; color:var(--dw-muted); }
+.dw-ruler:focus-visible { outline-offset:0; }
+.dw-tick { position:absolute; top:3px; height:9px; padding-left:4px; border-left:1px solid var(--dw-muted);
+  font-size:10px; line-height:13px; white-space:nowrap; font-variant-numeric:tabular-nums; pointer-events:none; }
+.dw-ruler-end { position:absolute; bottom:0; width:1px; height:8px; background:var(--dw-muted); pointer-events:none; }
+.dw-minor-tick { position:absolute; top:3px; height:4px; width:1px; background:var(--dw-muted); opacity:.5; pointer-events:none; }
+.dw-frame-track { position:relative; flex:0 0 64px; min-height:64px; }
+/* Pointer focus must not paint a second selection around the ruler or splitter.
+   Tab/arrow navigation retains the keyboard focus indicator. */
+.dw-cut-workbench .dw-editor[data-focus-input=pointer] :focus-visible { outline:none; }
+.dw-track-clip { position:absolute; inset-block:0; z-index:1; background:var(--dw-raised); }
+.dw-track-clip[data-focused=true] { z-index:2; }
+.dw-track-clip[data-drop]::after { content:''; position:absolute; top:-6px; bottom:-6px; width:3px; background:var(--dw-focus); z-index:5; pointer-events:none; }
+.dw-track-clip[data-drop=before]::after { left:0; }
+.dw-track-clip[data-drop=after]::after { right:0; }
+.dw-preview-stage video[hidden] { display:none!important; }
+.dw-workbench.dw-cut-workbench button.dw-track-select {
+  display:block; width:100%; height:100%; min-height:0; position:relative; border:0; border-radius:0; padding:0; text-align:left;
+  box-shadow:none; overflow:hidden;
+}
+.dw-track-clip[data-focused=true] .dw-track-select::after {
+  content:''; position:absolute; inset:0; box-shadow:inset 0 0 0 2px var(--dw-text); pointer-events:none;
+}
+.dw-static-frames { display:flex; width:100%; height:100%; align-items:center; justify-content:center; overflow:hidden; color:var(--dw-muted); background:var(--dw-raised); }
+.dw-static-frames img { display:block; flex:1; width:0; height:100%; min-width:0; object-fit:cover; }
+.dw-track-select .dw-static-frames { position:absolute; top:20px; bottom:0; height:44px; justify-content:flex-start; }
+.dw-frame-tile { flex:1; height:100%; min-width:0; background-repeat:repeat-x; background-size:auto 100%; background-position:left center; }
+.dw-track-select .dw-static-frames img { object-fit:contain; }
+.dw-track-select { cursor:grab; }
+.dw-track-select:active { cursor:grabbing; }
+.dw-trim-readout { position:absolute; bottom:calc(100% + 3px); left:0; z-index:6; white-space:nowrap;
+  padding:3px 6px; background:var(--dw-panel); color:var(--dw-text); border:1px solid var(--dw-focus); font-size:11px; pointer-events:none; }
+.dw-preview-stage { position:relative; }
+.dw-transition-frame { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; z-index:1; pointer-events:none; background:var(--dw-preview-bg); }
+.dw-transition-frame[hidden] { display:none; }
+.dw-clip-caption {
+  position:absolute; top:0; height:20px; inset-inline:0; padding:2px 5px; background:#343044; color:#eeeaf5;
+  display:flex; align-items:center; gap:8px; font-size:11px; overflow:hidden; white-space:nowrap;
+}
+.dw-clip-caption > span { overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.dw-clip-caption time { flex:none; font-size:10px; font-variant-numeric:tabular-nums; opacity:.85; }
+.dw-workbench.dw-cut-workbench button.dw-trim-handle {
+  position:absolute; top:0; bottom:0; width:12px; height:100%; min-height:0; padding:0; z-index:2; touch-action:none;
+  border:0; border-radius:0; cursor:ew-resize;
+  /* This is a hit target over the filmstrip, never a painted button. Theme
+     button selectors (including hover/active) must not obscure the join. */
+  background:transparent!important; box-shadow:none!important;
+}
+.dw-trim-handle[data-side=start] { left:0; }
+.dw-trim-handle[data-side=end] { right:0; }
+.dw-trim-handle::before {
+  content:''; height:24px; width:5px; border-radius:2px; background:var(--dw-text);
+  box-shadow:0 0 0 1px var(--dw-panel); opacity:0;
+}
+.dw-trim-handle:is(:hover,:focus-visible,:active)::before { opacity:1; }
+.dw-workbench.dw-cut-workbench button.dw-trim-handle:hover:enabled { background:transparent; border-color:transparent; }
+.dw-global-head { position:absolute; inset-block:0 0; width:1px; z-index:4; background:var(--dw-head,#34214b); pointer-events:none; }
+.dw-global-head::before { content:''; position:absolute; top:0; left:-4px; width:9px; height:11px; background:inherit;
+  clip-path:polygon(0 0,100% 0,100% 57%,50% 100%,0 57%); }
+html[data-ming-workbench=dark] .dw-global-head { --dw-head:#f1e8ff; box-shadow:0 0 0 1px #11111380; }
+.dw-pending-track { display:flex; align-items:center; gap:6px; overflow-x:auto; padding:1px 10px 4px; flex:none; }
+.dw-pending-track > span { color:var(--dw-warning); flex:none; font-size:11px; }
+.dw-pending-track button { max-width:155px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:none; }
+.dw-cut-workbench .dw-shot-filters { gap:4px; }
+.dw-shot-filters b { font-weight:600; font-variant-numeric:tabular-nums; color:var(--dw-muted); }
+.dw-cut-workbench .dw-shot { border-radius:6px; padding:6px; margin-bottom:5px; }
+.dw-workbench.dw-cut-workbench button.dw-reference-thumb { padding:0; min-height:0; border:0; border-radius:4px; cursor:zoom-in; }
+.dw-reference-preview { position:fixed; z-index:10000; display:flex; flex-direction:column; gap:8px; padding:10px;
+  box-sizing:border-box; background:#202024; color:#eeeff3; border:1px solid #48454f; border-radius:8px; box-shadow:0 8px 28px #0008; }
+.dw-reference-preview img { width:100%; flex:1; min-height:0; object-fit:contain; }
+.dw-reference-preview > span { flex:none; font-size:12px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.dw-dialog.dw-modal { position:fixed; margin:auto; max-height:min(78vh,620px); width:min(520px,calc(100vw - 28px)); }
+.dw-dialog.dw-modal:not([open]) { display:none; }
+.dw-modal::backdrop { background:#09090c95; }
+.dw-modal footer { flex-wrap:wrap; }
+@media (max-width:1120px) {
+  .dw-track-zoom { margin-inline-start:0; }
+}
+@media (max-height:640px) {
+  .dw-timeline { flex-basis:min(var(--dw-timeline),172px); }
+}

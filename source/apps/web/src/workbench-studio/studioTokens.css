@@ -1,0 +1,274 @@
+/* ==========================================================================
+ * 镜流 Studio 全站唯一设计 Token 真源（主程序 + AI 剪辑共用）
+ * 三套主题：dark（曜石黑）/ charcoal（护眼灰）/ light（经典白）
+ * 三档字号：compact / standard / large
+ * ========================================================================== */
+
+/* 1. 深色主题 Token（拉开灰阶层级，减轻描边存在感） */
+:root[data-jls-studio='1'],
+.jls-root[data-appearance='dark'] {
+  --jls-canvas: #0d0d10;
+  --jls-surface: #121216;
+  --jls-rail: #121216;
+  --jls-panel: #15151a;
+  --jls-card: #1c1c22;
+  --jls-raised: #26262e;
+  --jls-inset: #16161c;
+  --jls-editor-bg: #18181e;
+  --jls-modal-editor-bg: #1f1f27;
+  --jls-editor-ink: #d6d6de;
+  --jls-media-mat: #1a1a1f;
+
+  --jls-hair: rgb(255 255 255 / 7%);
+  --jls-hair-strong: rgb(255 255 255 / 14%);
+  --jls-border: rgb(255 255 255 / 8%);
+  --jls-border-strong: rgb(255 255 255 / 16%);
+
+  --jls-ink: #ededf2;
+  --jls-ink-2: rgb(237 237 242 / 86%);
+  --jls-ink-3: rgb(237 237 242 / 62%);
+  --jls-ink-4: rgb(237 237 242 / 38%);
+
+  --jls-accent: #f03cbf;
+  --jls-accent-hover: #ff55cc;
+  --jls-accent-soft: rgb(240 60 191 / 16%);
+  --jls-accent-soft-ink: #ff8ee0;
+  --jls-accent-ring: rgb(240 60 191 / 62%);
+  --jls-on-accent: #ffffff;
+  --jls-playhead: var(--jls-accent);
+
+  /* 实底徽标使用较深底色以衬托白字 */
+  --jls-solid-accent: #c81e9a;
+  --jls-solid-accent-hover: #dc26ac;
+  --jls-solid-amber: #895f1c;
+  --jls-solid-cyan: #56565f;
+  --jls-solid-done: #90466f;
+  --jls-solid-fail: #c81e3a;
+
+  --jls-done: #e9a6d4;
+  --jls-done-bg: rgb(233 166 212 / 12%);
+  --jls-done-ink: var(--jls-done);
+
+  --jls-amber: #e3b45e;
+  --jls-amber-bg: rgb(227 180 94 / 14%);
+
+  --jls-fail: #ff6b7a;
+  --jls-fail-bg: rgb(255 107 122 / 14%);
+
+  /* 保留已有变量名，界面用中性灰和灰粉 */
+  --jls-cyan: #adadb6;
+  --jls-cyan-bg: rgb(173 173 182 / 12%);
+  --jls-violet: #d683ba;
+  --jls-violet-bg: rgb(214 131 186 / 14%);
+
+  /* 时间轴轨道语义色 */
+  --jls-track-video-bg: var(--jls-card);
+  --jls-track-caption-bg: #45454b;
+  --jls-track-caption-ink: #ffffff;
+  --jls-track-caption-line: transparent;
+  --jls-track-review-bg: #5a3350;
+  --jls-track-review-ink: #ffffff;
+  --jls-track-review-mark: #f297d1;
+  --jls-track-voice-bg: #343438;
+  --jls-track-voice: #adadb6;
+  --jls-track-music-bg: #3c2c38;
+  --jls-track-music: #d683ba;
+  --jls-track-hit-bg: #503c49;
+
+  /* 动效语义色 */
+  --jls-fx-video: #ffffff;
+  --jls-fx-voice: var(--jls-track-voice);
+  --jls-fx-music: var(--jls-track-music);
+  --jls-fx-caption: var(--jls-track-voice);
+  --jls-fx-cut: var(--jls-done);
+  --jls-fx-glint: rgb(255 255 255 / 60%);
+
+  /* 字体与圆角 6 档（Windows 优先使用带原生 Bold 字重的 Consolas，避免 Cascadia Mono 缺粗体触发伪粗体双影） */
+  --jls-font-ui: MiSans, "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  --jls-font-mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  --jls-r-xs: 4px;
+  --jls-r-sm: 6px;
+  --jls-r-md: 8px;
+  --jls-r-lg: 12px;
+  --jls-r-xl: 16px;
+  --jls-r-pill: 999px;
+
+  --jls-dot-grid: rgb(255 255 255 / 3.5%);
+  --jls-card-shadow: none;
+  --jls-shadow: 0 18px 44px rgb(0 0 0 / 58%);
+  --jls-scroll-reveal: rgb(255 255 255 / 22%);
+  --jls-scroll-hover: rgb(255 255 255 / 42%);
+
+  /* 收敛字号体系（层级平顺统一：11 / 12 / 13 / 14 / 15 / 17px；--jls-fs-2xs 仅用于时间轴刻度、角标和时长） */
+  --jls-fs-2xs: 11px;
+  --jls-fs-xs: 12px;
+  --jls-fs-sm: 13px;
+  --jls-fs-md: 14px;
+  --jls-fs-lg: 15px;
+  --jls-fs-xl: 17px;
+  --jls-rail-width: 232px;
+}
+
+:root[data-jls-studio='1'][data-jls-font-scale='compact'],
+.jls-root[data-font-scale='compact'] {
+  --jls-fs-2xs: 11px;
+  --jls-fs-xs: 11px;
+  --jls-fs-sm: 12px;
+  --jls-fs-md: 13px;
+  --jls-fs-lg: 14px;
+  --jls-fs-xl: 16px;
+  --jls-rail-width: 212px;
+}
+
+:root[data-jls-studio='1'][data-jls-font-scale='large'],
+.jls-root[data-font-scale='large'] {
+  --jls-fs-2xs: 12px;
+  --jls-fs-xs: 13px;
+  --jls-fs-sm: 14px;
+  --jls-fs-md: 15px;
+  --jls-fs-lg: 17px;
+  --jls-fs-xl: 19px;
+  --jls-rail-width: 248px;
+}
+
+/* 1.5 护眼灰主题（顶栏与底缝统一 #141414 无分割线，左/中/右三大工作板块为 #262626 + #303030 头部 + 极淡描边） */
+:root[data-jls-studio='1'][data-ming-palette='charcoal'],
+.jls-root[data-appearance='charcoal'] {
+  --jls-canvas: #141414;
+  --jls-surface: #262626;
+  --jls-rail: #262626;
+  --jls-panel: #262626;
+  --jls-card: #303030;
+  --jls-raised: #3b3b3b;
+  --jls-inset: #242425;
+  --jls-editor-bg: #272728;
+  --jls-modal-editor-bg: #303032;
+  --jls-editor-ink: #d4d4d8;
+  --jls-media-mat: #242425;
+
+  --jls-hair: rgb(255 255 255 / 5%);
+  --jls-hair-strong: rgb(255 255 255 / 12%);
+  --jls-border: rgb(255 255 255 / 3%);
+  --jls-border-strong: rgb(255 255 255 / 13%);
+
+  --jls-ink: #e6e6e6;
+  --jls-ink-2: rgb(230 230 230 / 85%);
+  --jls-ink-3: rgb(230 230 230 / 58%);
+  --jls-ink-4: rgb(230 230 230 / 38%);
+
+  --jls-on-accent: #ffffff;
+  --jls-playhead: var(--jls-accent);
+
+  --jls-track-video-bg: var(--jls-card);
+  --jls-track-caption-bg: #45454b;
+  --jls-track-caption-ink: #ffffff;
+  --jls-track-caption-line: transparent;
+  --jls-track-review-bg: #5a3350;
+  --jls-track-review-ink: #ffffff;
+  --jls-track-review-mark: #f297d1;
+  --jls-track-voice-bg: #343438;
+  --jls-track-voice: #adadb6;
+  --jls-track-music-bg: #3c2c38;
+  --jls-track-music: #d683ba;
+  --jls-track-hit-bg: #503c49;
+
+  --jls-fx-video: #ffffff;
+  --jls-fx-voice: var(--jls-track-voice);
+  --jls-fx-music: var(--jls-track-music);
+  --jls-fx-caption: var(--jls-track-voice);
+  --jls-fx-cut: var(--jls-done);
+  --jls-fx-glint: rgb(255 255 255 / 60%);
+
+  --jls-font-ui: MiSans, "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  --jls-font-mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  --jls-r-xs: 4px;
+  --jls-r-sm: 6px;
+  --jls-r-md: 8px;
+  --jls-r-lg: 12px;
+  --jls-r-xl: 16px;
+  --jls-r-pill: 999px;
+}
+
+/* 2. 浅色主题 Token（对比度 >= 5.5:1，以微阴影替代重描边） */
+:root[data-jls-studio='1'][data-ming-workbench='light'],
+.jls-root[data-appearance='light'] {
+  --jls-canvas: #f4f4f7;
+  --jls-surface: #ffffff;
+  --jls-rail: #f8f9fb;
+  --jls-panel: #ffffff;
+  --jls-card: #ffffff;
+  --jls-raised: #eceef3;
+  --jls-inset: #f4f5f8;
+  --jls-editor-bg: #f4f5f8;
+  --jls-modal-editor-bg: #f4f5f8;
+  --jls-editor-ink: #1e222b;
+  --jls-media-mat: #eff1f5;
+
+  --jls-hair: rgb(15 23 42 / 8%);
+  --jls-hair-strong: rgb(15 23 42 / 15%);
+  --jls-border: rgb(15 23 42 / 9%);
+  --jls-border-strong: rgb(15 23 42 / 18%);
+
+  --jls-ink: #111318;
+  --jls-ink-2: #2b303b;
+  --jls-ink-3: #525a69;
+  --jls-ink-4: #6e7787;
+
+  --jls-accent: #d61fa3;
+  --jls-accent-hover: #e52eb3;
+  --jls-accent-soft: rgb(214 31 163 / 10%);
+  --jls-accent-soft-ink: #a6147d;
+  --jls-accent-ring: rgb(214 31 163 / 52%);
+  --jls-on-accent: #ffffff;
+  --jls-playhead: var(--jls-accent);
+
+  --jls-done: #953e75;
+  --jls-done-bg: #f9e9f3;
+  --jls-done-ink: var(--jls-done);
+
+  --jls-amber: #865a18;
+  --jls-amber-bg: #fbf0d9;
+
+  --jls-fail: #e11d48;
+  --jls-fail-bg: #ffe4e6;
+
+  --jls-cyan: #55555e;
+  --jls-cyan-bg: #ededf0;
+  --jls-violet: #974473;
+  --jls-violet-bg: #f6e6f0;
+
+  --jls-track-video-bg: var(--jls-raised);
+  --jls-track-caption-bg: #dedee2;
+  --jls-track-caption-ink: #242429;
+  --jls-track-caption-line: transparent;
+  --jls-track-review-bg: #f4dbe9;
+  --jls-track-review-ink: #57233f;
+  --jls-track-review-mark: #ae397f;
+  --jls-track-voice-bg: #e8e8eb;
+  --jls-track-voice: #606069;
+  --jls-track-music-bg: #f5e7f0;
+  --jls-track-music: #974473;
+  --jls-track-hit-bg: #e9d7e2;
+
+  --jls-fx-video: #111318;
+  --jls-fx-voice: var(--jls-track-voice);
+  --jls-fx-music: var(--jls-track-music);
+  --jls-fx-caption: var(--jls-track-voice);
+  --jls-fx-cut: var(--jls-done);
+  --jls-fx-glint: rgb(255 255 255 / 85%);
+
+  --jls-font-ui: MiSans, "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  --jls-font-mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  --jls-r-xs: 4px;
+  --jls-r-sm: 6px;
+  --jls-r-md: 8px;
+  --jls-r-lg: 12px;
+  --jls-r-xl: 16px;
+  --jls-r-pill: 999px;
+
+  --jls-dot-grid: rgb(15 23 42 / 4%);
+  --jls-card-shadow: 0 1px 2px rgb(15 23 42 / 6%);
+  --jls-shadow: 0 12px 32px rgb(15 23 42 / 12%);
+  --jls-scroll-reveal: rgb(15 23 42 / 22%);
+  --jls-scroll-hover: rgb(15 23 42 / 38%);
+}

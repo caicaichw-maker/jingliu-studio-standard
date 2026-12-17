@@ -1,0 +1,12 @@
+.tc-hover-actions { display:flex; align-items:center; gap:10px; max-width:min(340px,calc(100vw - 32px)); padding:5px 6px 5px 12px; border-radius:9px; background:var(--mantine-color-body,#202024); color:var(--mantine-color-text,#eee); box-shadow:0 5px 18px #0005; font-size:12px; }
+.tc-hover-actions__name { min-width:0; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tc-hover-actions__status { white-space:nowrap; }
+.tc-hover-actions button { display:flex; align-items:center; justify-content:center; gap:6px; height:34px!important; min-width:34px; padding:0 10px!important; border:0!important; border-radius:7px; font:inherit; font-size:13px!important; font-weight:500; line-height:1!important; text-align:center; letter-spacing:0; box-sizing:border-box; cursor:pointer; flex-shrink:0; }
+.tc-hover-actions button.tc-hover-actions__generate { display:inline-flex!important; flex-direction:row!important; align-items:center!important; justify-content:center!important; min-width:78px; background:var(--tc-color-brand)!important; color:var(--tc-color-on-brand)!important; box-shadow:none!important; }
+.tc-hover-actions__generate > svg { display:block; flex:0 0 16px; margin:0!important; }
+.tc-hover-actions__generate > span { display:block; flex:0 0 auto; margin:0!important; padding:0!important; line-height:1!important; }
+.tc-hover-actions button.tc-hover-actions__generate:hover { background:var(--tc-color-brand-hover)!important; }
+.tc-hover-actions button:focus-visible { outline:2px solid #bca0f0; outline-offset:2px; }
+
+.tc-task-node--hover-actions .tc-media-empty__generate { display:none!important; }
+.tc-task-node[data-compact-media='true'] .tc-media-empty__identity { visibility:hidden; }

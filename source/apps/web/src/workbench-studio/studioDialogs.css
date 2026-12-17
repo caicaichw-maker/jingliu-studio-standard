@@ -1,0 +1,253 @@
+/* Portal content lives outside .jls-root. Keep the palette local to each surface. */
+html[data-jls-studio='1'] :is(
+  .mantine-Modal-content, .mantine-Drawer-content, .mantine-Popover-dropdown,
+  .mantine-Menu-dropdown, .mantine-Combobox-dropdown, .model-connections-dropdown,
+  .jls-select-list, .dw-select-list, .dw-dialog, .preview-modal, .jls-confirm
+) {
+  color-scheme: dark;
+  --jls-surface: var(--jl-dialog-shell);
+  --jls-rail: var(--jl-dialog-shell);
+  --jls-panel: var(--jl-dialog-shell);
+  --jls-canvas: var(--jl-dialog-shell);
+  --jls-card: var(--jl-dialog-paper);
+  --jls-inset: var(--jl-dialog-paper);
+  --jls-raised: var(--jl-dialog-raised);
+  --jls-editor-bg: var(--jl-dialog-paper);
+  --jls-modal-editor-bg: var(--jl-dialog-paper);
+  --jls-editor-ink: var(--jl-dialog-text);
+  --jls-ink: var(--jl-dialog-heading);
+  --jls-ink-2: var(--jl-dialog-text);
+  --jls-ink-3: var(--jl-dialog-muted);
+  --jls-ink-4: color-mix(in srgb, var(--jl-dialog-muted) 75%, transparent);
+  --jls-hair: var(--jl-dialog-edge);
+  --jls-border: var(--jl-dialog-edge);
+  --jls-border-strong: var(--jl-dialog-edge);
+  --jls-hair-strong: var(--jl-dialog-field-edge);
+  --jls-accent: var(--jl-dialog-accent);
+  --jls-accent-hover: var(--jl-dialog-accent-hover);
+  --jls-accent-soft: var(--jl-dialog-selected);
+  --jls-accent-soft-ink: var(--jl-dialog-highlight);
+  --jls-fs-xs: var(--jl-dialog-note-size);
+  --jls-fs-sm: var(--jl-dialog-body-size);
+  --jls-fs-md: var(--jl-dialog-field-size);
+  --jls-fs-lg: var(--jl-dialog-title-size);
+  --jls-done-ink: var(--jl-dialog-success);
+  --jls-fail: var(--jl-dialog-danger);
+  --tc-studio-graphite-panel: var(--jl-dialog-shell);
+  --tc-color-surface: var(--jl-dialog-paper);
+  --tc-color-surface-raised: var(--jl-dialog-raised);
+  --tc-color-surface-inline: var(--jl-dialog-paper);
+  --tc-color-surface-subtle: var(--jl-dialog-hover);
+  --tc-color-border-subtle: var(--jl-dialog-edge);
+  --tc-color-border-strong: var(--jl-dialog-field-edge);
+  --tc-color-text-primary: var(--jl-dialog-text);
+  --tc-color-text-secondary: var(--jl-dialog-muted);
+  --tc-color-brand: var(--jl-dialog-accent);
+  --tc-color-brand-text: var(--jl-dialog-highlight);
+  --tc-color-brand-soft: var(--jl-dialog-selected);
+  --tc-color-brand-hover: var(--jl-dialog-accent-hover);
+  --tc-color-brand-focus: var(--jl-dialog-highlight);
+  --model-settings-accent: var(--jl-dialog-accent);
+  --model-settings-text: var(--jl-dialog-highlight);
+  --mantine-font-family: var(--jls-font-ui);
+  --mantine-font-family-headings: var(--jls-font-ui);
+  --mantine-color-body: var(--jl-dialog-shell);
+  --mantine-color-text: var(--jl-dialog-text);
+  --mantine-color-dimmed: var(--jl-dialog-muted);
+  --mantine-color-default: var(--jl-dialog-raised);
+  --mantine-color-default-hover: var(--jl-dialog-hover);
+  --mantine-color-default-color: var(--jl-dialog-text);
+  --mantine-color-default-border: var(--jl-dialog-edge);
+  --mantine-color-hover: var(--jl-dialog-hover);
+  --mantine-color-placeholder: var(--jl-dialog-muted);
+  --mantine-font-size-xs: var(--jl-dialog-note-size);
+  --mantine-font-size-sm: var(--jl-dialog-body-size);
+  --dw-text: var(--jl-dialog-text);
+  --dw-muted: var(--jl-dialog-muted);
+  --dw-panel: var(--jl-dialog-shell);
+  --dw-line: var(--jl-dialog-edge);
+  font-family: var(--jls-font-ui);
+  font-size: var(--jl-dialog-body-size);
+  line-height: 1.6;
+}
+html[data-jls-studio='1'] :is(.mantine-Modal-content, .mantine-Drawer-content, .dw-dialog.dw-modal, .jls-confirm, .jls-select-list, .dw-select-list) {
+  background: var(--jl-dialog-shell) !important;
+  color: var(--jl-dialog-text) !important;
+  border: 1px solid var(--jl-dialog-edge) !important;
+  box-shadow: var(--jl-dialog-shadow) !important;
+}
+html[data-jls-studio='1'] :is(.mantine-Drawer-header, .model-settings-footer) {
+  background: var(--jl-dialog-shell);
+  color: var(--jl-dialog-heading);
+}
+html[data-jls-studio='1'] :is(.mantine-Modal-title,.mantine-Drawer-title,.dw-dialog h2,.jls-confirm h2) {
+  color: var(--jl-dialog-heading);
+  font-family: var(--jls-font-ui);
+  font-size: var(--jl-dialog-title-size);
+  font-weight: 600;
+  line-height: 1.5;
+}
+html[data-jls-studio='1'] :is(.dw-dialog.dw-modal,.jls-confirm)::backdrop,
+html[data-jls-studio='1'] .mantine-Drawer-overlay {
+  background: var(--jl-dialog-dim);
+}
+html[data-jls-studio='1'] :is(.mantine-Modal-content,.mantine-Drawer-content,.mantine-Popover-dropdown,.dw-dialog)
+  :is(.mantine-Input-input,.jls-input,.jls-select,.jls-textarea,.jls-reading-tools select) {
+  background-color: var(--jl-dialog-paper);
+  color: var(--jl-dialog-text);
+  border-color: var(--jl-dialog-field-edge);
+  font-family: var(--jls-font-ui);
+  font-size: var(--jl-dialog-field-size);
+}
+html[data-jls-studio='1'] :is(.mantine-Modal-content,.mantine-Drawer-content,.mantine-Popover-dropdown,.dw-dialog)
+  :is(.mantine-Input-input,.jls-input,.jls-select,.jls-textarea):focus-within {
+  border-color: var(--jl-dialog-highlight);
+}
+html[data-jls-studio='1'] .model-settings-modal :is(.mantine-InputWrapper-label,.mantine-Switch-label,.mantine-PasswordInput-innerInput,.model-settings-nav-title) {
+  color: var(--jl-dialog-text);
+  font-size: var(--jl-dialog-body-size);
+}
+html[data-jls-studio='1'] .model-settings-modal :is(.mantine-InputWrapper-description,.lm-video-models-desc,.lm-endpoint-banner__tip) {
+  color: var(--jl-dialog-muted);
+  font-size: var(--jl-dialog-note-size);
+}
+html[data-jls-studio='1'] .model-settings-tabs__tab[data-active] .model-settings-nav-title {
+  color: var(--jl-dialog-highlight);
+}
+html[data-jls-studio='1'] :is(.mantine-Modal-content,.dw-dialog,.jls-confirm)
+  :is(.jls-btn-ghost,.model-settings-close,button.dw-secondary) {
+  color: var(--jl-dialog-text);
+  background: var(--jl-dialog-raised);
+  border-color: var(--jl-dialog-edge);
+}
+html[data-jls-studio='1'] :is(.mantine-Modal-content,.dw-dialog,.jls-confirm)
+  :is(.jls-btn-ghost,.model-settings-close,button.dw-secondary):enabled:hover {
+  background: var(--jl-dialog-hover);
+}
+html[data-jls-studio='1'] :is(.mantine-Modal-content,.dw-dialog)
+  :is(.jls-btn-primary,.model-settings-discard__continue,.dw-primary) {
+  background: var(--jl-dialog-accent);
+  color: var(--jls-on-accent);
+}
+html[data-jls-studio='1'] :is(.mantine-Modal-content,.dw-dialog)
+  :is(.jls-btn-primary,.model-settings-discard__continue,.dw-primary):hover:enabled {
+  background: var(--jl-dialog-accent-hover);
+}
+html[data-jls-studio='1'] .preview-modal .preview-modal-header {
+  background: var(--jl-dialog-shell);
+  border-bottom: 1px solid var(--jl-dialog-edge);
+}
+html[data-jls-studio='1'] .preview-modal .preview-modal-title { color: var(--jl-dialog-heading) !important; }
+html[data-jls-studio='1'] .dw-dialog.dw-modal :is(p,li) { font-size: var(--jl-dialog-body-size); color: var(--jl-dialog-text); }
+html[data-jls-studio='1'] .dw-dialog.dw-modal footer button:not(.dw-primary):not(:hover) {
+  background: var(--jl-dialog-raised);
+  color: var(--jl-dialog-text);
+}
+
+html[data-jls-studio='1'] .model-settings-modal .directory-guide {
+  padding: 12px 16px;
+  border: 1px solid var(--jl-dialog-edge);
+  border-radius: var(--jls-r-lg);
+}
+.model-settings-modal .directory-guide summary { cursor: pointer; font-weight: 500; }
+.model-settings-modal .directory-guide:not([open]) summary { margin: 0; }
+.jls-confirm { width: min(420px, 90vw); padding: 22px; border-radius: var(--jls-r-xl); margin: auto; }
+.jls-confirm p { margin: 0 0 20px; overflow-wrap: anywhere; font-size: var(--jls-fs-lg); }
+.jls-confirm form { display: flex; justify-content: flex-end; gap: 10px; }
+html[data-jls-studio='1'] .jls-confirm button[value='delete'] { color: var(--jl-dialog-danger); }
+html[data-jls-studio='1'] .model-settings-modal .directory-save-button {
+  background: var(--jl-dialog-accent);
+  color: var(--jls-on-accent);
+}
+html[data-jls-studio='1'] .model-settings-modal .lm-group-empty { padding-block: 8px; }
+html[data-jls-studio='1'] .model-settings-modal .lm-group-header { flex-wrap: wrap; gap: 8px; }
+html[data-jls-studio='1'] .model-settings-modal .lm-group-title-wrap { flex-wrap: wrap; }
+html[data-jls-studio='1'] .model-settings-modal .lm-endpoint-banner { overflow-wrap: anywhere; }
+
+html[data-jls-studio='1'] .mantine-Modal-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  margin-right: 10px;
+  vertical-align: -2px;
+  border-radius: var(--jls-r-xs);
+  background: var(--jl-dialog-accent);
+}
+html[data-jls-studio='1'] .model-settings-modal .settings-section-title { font-size: var(--jls-fs-xl); margin-bottom: 0; }
+html[data-jls-studio='1'] .model-settings-modal .settings-section-heading { margin-bottom: 2px; }
+html[data-jls-studio='1'] .model-settings-modal .local-models-billing-note { margin: 0; line-height: 1.6; }
+html[data-jls-studio='1'] .model-settings-modal .local-models-save-row { gap: 10px; }
+html[data-jls-studio='1'] .model-settings-modal .model-settings-tabs__panel { scrollbar-gutter: stable; }
+
+/* 步骤一：导入 / 导出制作 JSON 弹窗拖拽上传样式 */
+.jls-json-drop-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--jls-fs-xs, 12px);
+  color: var(--jl-dialog-muted, var(--jls-ink-3));
+}
+.jls-json-import-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: var(--jls-r-md, 8px);
+  font-size: var(--jls-fs-xs, 12px);
+  line-height: 1.5;
+  border: 1px solid var(--jl-dialog-edge, var(--jls-hair));
+  background: var(--jl-dialog-raised, var(--jls-raised));
+  color: var(--jl-dialog-text, var(--jls-ink-2));
+}
+.jls-json-import-notice[data-tone='success'] {
+  border-color: color-mix(in srgb, var(--jl-dialog-success, #34d399) 42%, transparent);
+  background: color-mix(in srgb, var(--jl-dialog-success, #34d399) 10%, var(--jl-dialog-paper, #1b1d22));
+  color: var(--jl-dialog-success, #6ee7b7);
+}
+.jls-json-import-notice[data-tone='warn'] {
+  border-color: color-mix(in srgb, var(--jl-dialog-danger, #f87171) 45%, transparent);
+  background: color-mix(in srgb, var(--jl-dialog-danger, #f87171) 10%, var(--jl-dialog-paper, #1b1d22));
+  color: var(--jl-dialog-danger, #fca5a5);
+}
+.jls-json-dropzone {
+  position: relative;
+  border-radius: var(--jls-r-md, 8px);
+}
+.jls-json-dropzone[data-drag-over='true'] .jls-textarea {
+  border-color: var(--jl-dialog-accent, var(--jls-accent)) !important;
+  border-style: dashed !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--jl-dialog-accent, var(--jls-accent)) 22%, transparent);
+}
+.jls-json-drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--jls-r-md, 8px);
+  background: color-mix(in srgb, var(--jl-dialog-shell, #16181d) 82%, transparent);
+  backdrop-filter: blur(4px);
+}
+.jls-json-drop-overlay-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 22px;
+  border-radius: var(--jls-r-lg, 12px);
+  border: 1px dashed color-mix(in srgb, var(--jl-dialog-accent, var(--jls-accent)) 68%, transparent);
+  background: color-mix(in srgb, var(--jl-dialog-accent, var(--jls-accent)) 12%, var(--jl-dialog-paper, #1b1d22));
+  color: var(--jl-dialog-heading, var(--jls-ink));
+  text-align: center;
+}
+.jls-json-drop-overlay-title {
+  font-size: var(--jls-fs-md, 14px);
+  font-weight: 600;
+}
+.jls-json-drop-overlay-sub {
+  font-size: var(--jls-fs-xs, 12px);
+  color: var(--jl-dialog-muted, var(--jls-ink-3));
+}

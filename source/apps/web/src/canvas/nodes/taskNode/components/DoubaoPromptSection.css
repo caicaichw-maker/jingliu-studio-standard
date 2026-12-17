@@ -1,0 +1,18 @@
+.doubao-hint-anchor { display: inline-flex; flex: none; }
+.doubao-hint-trigger {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0;
+  border-radius: 6px; color: var(--tc-color-text-secondary); background: transparent; cursor: pointer;
+}
+.doubao-hint-trigger:is(:hover,:focus-visible,[aria-expanded=true]) { color: var(--tc-color-brand-text); background: var(--tc-color-brand-soft); }
+.doubao-hint-popover { width: min(320px, calc(100vw - 24px)); padding: 12px; }
+.doubao-hint-popover small { font-size: 12px; color: var(--tc-color-text-secondary); }
+.doubao-hint-popover strong { font-size: 14px; }
+.doubao-output-hints__body { padding: 4px 4px 8px; }
+.doubao-output-hints__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-top: 6px;
+}

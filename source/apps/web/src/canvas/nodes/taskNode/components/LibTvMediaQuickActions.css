@@ -1,0 +1,3 @@
+.tc-libtv-media-actions__working{animation:tc-prompt-optimize-spin 1s linear infinite}
+@keyframes tc-prompt-optimize-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.tc-libtv-media-actions__working{animation:none}}

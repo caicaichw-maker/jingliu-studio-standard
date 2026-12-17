@@ -1,0 +1,10 @@
+.production-studio .production-soft-scroll{scrollbar-width:thin;scrollbar-color:transparent transparent;scrollbar-gutter:stable;--scroll-fade-top:0px;--scroll-fade-bottom:0px}
+.production-studio .production-soft-scroll:is(:hover,:focus-within,:focus-visible){scrollbar-color:#596170 transparent}
+.production-studio .production-soft-scroll[data-scroll-above=true]{--scroll-fade-top:12px}
+.production-studio .production-soft-scroll[data-scroll-below=true]{--scroll-fade-bottom:22px}
+.production-studio .production-soft-scroll{mask-image:linear-gradient(to bottom,transparent,#000 var(--scroll-fade-top),#000 calc(100% - var(--scroll-fade-bottom)),transparent);mask-repeat:no-repeat;mask-size:100% 100%}
+.production-studio .production-prompt textarea.production-soft-scroll{mask-image:none}
+.production-studio .production-history pre{scrollbar-color:transparent transparent}
+.production-studio .production-history pre:is(:hover,:focus-visible){scrollbar-color:#596170 transparent}
+@media(hover:none){.production-studio .production-soft-scroll{scrollbar-color:#596170 transparent}}
+@media(forced-colors:active){.production-studio .production-soft-scroll{mask-image:none;scrollbar-color:auto}}

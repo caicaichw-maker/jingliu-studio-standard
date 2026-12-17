@@ -1,0 +1,10 @@
+.canvas-empty-hint {
+  position: absolute;
+  inset: 0 var(--tc-ai-chat-reserved-width, 0px) 0 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 5;
+  color: var(--mantine-color-dimmed);
+  font-size: 13px;
+}

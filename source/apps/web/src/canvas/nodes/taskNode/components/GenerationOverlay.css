@@ -1,0 +1,67 @@
+.tc-task-node__gen-overlay{position:absolute;inset:0;border-radius:inherit;z-index:40;pointer-events:none;border:0;overflow:hidden;}
+@property --tc-generation-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 35deg;
+}
+.tc-task-node__gen-overlay[data-state='running']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  --tc-ring-track: rgb(158 130 195 / 24%);
+  --tc-ring-tail: #977ab5;
+  --tc-ring-head: #d7c7eb;
+  background: conic-gradient(from var(--tc-generation-angle),
+    var(--tc-ring-track) 0deg 275deg, var(--tc-ring-tail) 327deg,
+    var(--tc-ring-head) 351deg, var(--tc-ring-track) 360deg);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.react-flow__node.selected .tc-task-node__gen-overlay[data-state='running']::before {
+  inset: 2px;
+  padding: 2px;
+  --tc-ring-track: rgb(171 141 217 / 36%);
+  --tc-ring-tail: #bf9fe6;
+  --tc-ring-head: #f5e7ff;
+}
+.tc-task-node__gen-overlay[data-state='running'][data-motion='active']::before {
+  animation: tc-generation-orbit 4.8s linear infinite;
+}
+@keyframes tc-generation-orbit {
+  from { --tc-generation-angle: 35deg; }
+  to { --tc-generation-angle: 395deg; }
+}
+.tc-task-node__gen-overlay-status{position:absolute;right:12px;bottom:44px;display:flex;align-items:center;gap:7px;padding:4px 8px;border-radius:6px;background:rgba(31,26,40,.94);color:#e8dff2;font-size:12px;font-weight:400;line-height:18px;font-variant-numeric:tabular-nums;}
+.tc-task-node__gen-overlay-dot{width:5px;height:5px;flex:none;border-radius:50%;background:currentColor;}
+.tc-task-node__gen-overlay[data-state='running'][data-motion='active'] .tc-task-node__gen-overlay-dot{animation:tc-node-generating-pulse 1.8s ease-in-out infinite;}
+.tc-task-node__gen-overlay[data-state='queued']{border-color:var(--tc-node-shell-border-color);}
+.tc-task-node__gen-overlay[data-state='queued'] .tc-task-node__gen-overlay-status{background:var(--canvas-node-bg);color:var(--canvas-node-subtext);}
+.tc-task-node__gen-overlay-progress{position:absolute;left:14px;right:14px;bottom:10px;height:4px;overflow:hidden;border-radius:2px;background:var(--tc-color-brand-soft);}
+.tc-task-node__gen-overlay-progress>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#806997,#ba9cde 90%,#edd2a5);}
+.tc-task-node__gen-overlay-value{transition:width 180ms ease;}
+@keyframes tc-node-generating-pulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+.tc-gen-core { width:40px; height:auto; flex:none; }
+.tc-gen-caption { display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap; }
+.tc-task-node__gen-overlay[data-layout=center][data-state=running] .tc-task-node__gen-overlay-status {
+  right:50%; bottom:50%; transform:translate(50%,50%); flex-direction:column;
+  gap:2px; padding:4px 10px; background:transparent;
+}
+.tc-task-node__gen-overlay[data-layout=center] .tc-gen-core { width:clamp(76px,15.6vw,180px); max-width:80%; }
+.tc-task-node__gen-overlay[data-state=running] .tc-task-node__gen-overlay-dot { background:#e6c28d; }
+.tc-task-node__gen-overlay-progress:has(.tc-task-node__gen-overlay-indeterminate) {
+  height:10px; background:linear-gradient(90deg,transparent,#9988af77,transparent) center / 100% 1px no-repeat;
+}
+.tc-task-node__gen-overlay-progress .tc-task-node__gen-overlay-indeterminate {
+  background: center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6H80Q104 6 111 8T143 3T170 7T203 6H320' fill='none' stroke='%23b49bd0' stroke-width='1.3'/%3E%3C/svg%3E");
+}
+.tc-task-node__gen-overlay[data-motion='active'] .tc-task-node__gen-overlay-indeterminate {
+  animation:tc-node-wave 2.6s ease-in-out infinite alternate;
+}
+@keyframes tc-node-wave { from {transform:scaleY(.56);opacity:.65} to {transform:scaleY(1);opacity:1} }
+.tc-task-node__gen-overlay[data-motion='paused'] * {animation:none;transition:none;}
+
+[data-media-kind=video] .tc-task-node__gen-overlay[data-state=running] .tc-task-node__gen-overlay-status { color:#7dcdff; }
+[data-media-kind=video] .tc-task-node__gen-overlay[data-state=running] .tc-task-node__gen-overlay-dot,
+[data-media-kind=video] .tc-task-node__gen-overlay-value { background:#7dcdff; }

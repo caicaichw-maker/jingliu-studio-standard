@@ -1,0 +1,63 @@
+:root[data-mantine-color-scheme='dark'] {
+  --tc-prompt-surface: rgba(29, 26, 37, .92);
+  --tc-prompt-border: #514858;
+  --tc-prompt-text: #e4e0e9;
+  --tc-prompt-muted: #aaa5b4;
+}
+:root[data-mantine-color-scheme='dark'] .tc-task-node__toolbar-frame {
+  --canvas-node-chip-text: var(--tc-prompt-text);
+  --canvas-node-action-text: var(--tc-prompt-text);
+  --canvas-node-subtext: var(--tc-prompt-muted);
+  background: var(--tc-prompt-surface) !important;
+  border-color: var(--tc-prompt-border);
+  color: var(--tc-prompt-text);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+:root[data-mantine-color-scheme='dark'] .tc-task-node__toolbar-frame .task-node-prompt__editor {
+  color: var(--tc-prompt-text);
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 400;
+  background: transparent;
+}
+:root[data-mantine-color-scheme='dark'] .tc-task-node__toolbar-frame .tc-libtv-media-actions__item { color: var(--tc-prompt-muted); }
+:root[data-mantine-color-scheme='dark'] .tc-task-node__toolbar-frame .task-node-prompt__toolbar-button { color: var(--tc-prompt-text); }
+:root[data-mantine-color-scheme='dark'] .tc-task-node__toolbar-frame .tc-libtv-media-actions__item--active,
+:root[data-mantine-color-scheme='dark'] .tc-task-node__toolbar-frame .tc-libtv-media-actions__item:hover:not(:disabled) { background: var(--tc-color-brand-soft); color: var(--tc-color-brand-text); }
+.tc-prompt-panel__dialog { overflow: hidden; background: transparent; box-shadow: 0 20px 64px rgba(0,0,0,.4); }
+.tc-prompt-panel__dialog-body { padding: 0; height: min(820px, calc(100dvh - 64px)); }
+.tc-prompt-panel__expanded-slot,.tc-prompt-panel__expanded-slot>.tc-prompt-panel__host { height: 100%; min-height: 0; }
+.tc-prompt-panel__expanded-slot .tc-task-node__toolbar-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100% !important;
+  max-width: none;
+  height: 100%;
+  max-height: none !important;
+  padding: 14px;
+  transform: none !important;
+  border-radius: 14px;
+  overflow: hidden !important;
+}
+.tc-prompt-panel__expanded-slot .tc-task-node__toolbar-content { flex: 1; min-height: 0; }
+.tc-prompt-panel__expanded-slot .tc-task-node__toolbar-body { flex: 1; min-height: 0; overflow: auto; }
+.tc-prompt-panel__expanded-slot .task-node-prompt__root { display: flex; flex: 1; min-height: 220px; flex-direction: column; }
+.tc-prompt-panel__expanded-slot .task-node-prompt__input-wrap { display: flex; flex: 1; min-height: 0; }
+.tc-prompt-panel__expanded-slot .task-node-prompt__editor { flex: 1; min-height: 220px; max-height: none; padding: 8px 4px; }
+.tc-prompt-panel__expanded-slot .tc-task-node__toolbar-footer { flex-shrink: 0; padding-top: 12px; border-top: 0; }
+.tc-prompt-panel__expanded-slot .task-node-prompt__resize-handle { display: none; }
+.tc-prompt-panel__expanded-slot .tc-task-node__toolbar-controls { flex-shrink: 0; }
+@media(max-width:600px) {
+  .tc-prompt-panel__dialog-body { height: calc(100dvh - 32px); }
+  .tc-prompt-panel__expanded-slot .tc-task-node__toolbar-frame { padding: 10px; }
+  .tc-prompt-panel__expanded-slot .tc-libtv-media-actions { gap: 4px; }
+  .tc-prompt-panel__expanded-slot .tc-libtv-media-actions__item { padding-inline: 7px; }
+}
+
+:root[data-mantine-color-scheme='dark'] .tc-task-node__toolbar-frame--media :is(.task-node-prompt__root--media-focus,.task-node-prompt__input-wrap,.task-node-prompt__editor) {
+  background: transparent !important;
+  border: 0;
+  box-shadow: none;
+}
+:root[data-mantine-color-scheme='dark'] .tc-task-node__toolbar-frame--media:focus-within { border-color: #796987; }

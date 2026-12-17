@@ -1,0 +1,38 @@
+/* Shared by compact and expanded Xiao M composers. */
+.chat-attachment-button {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  min-width: 34px;
+  height: 36px;
+  margin: 4px 3px 0;
+  padding: 0;
+  transform: rotate(-7deg);
+  border: 1px solid #505353;
+  border-radius: 4px;
+  background: #383b3b;
+  color: #eef0f0;
+  cursor: pointer;
+}
+.chat-attachment-button:hover { background: #454848; }
+.chat-attachment-button:focus-visible { outline: 2px solid #82a8fa; outline-offset: 3px; }
+.chat-attachment-button:disabled { opacity: .45; cursor: wait; }
+.tc-ai-chat .tc-ai-chat__input-slot:has(.chat-attachment-button) {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  min-height: 40px;
+}
+.tc-ai-chat .tc-ai-chat__input-slot:has(.chat-attachment-button) > .tc-ai-chat__input {
+  min-width: 0;
+  width: 100%;
+}
+:root[data-mantine-color-scheme="dark"] .tc-ai-chat .tc-panel-card.tc-ai-chat__composer {
+  background: var(--tc-studio-panel) !important;
+  background-image: none !important;
+  border-color: var(--tc-studio-border) !important;
+}

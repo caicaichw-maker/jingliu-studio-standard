@@ -1,0 +1,12 @@
+.ming-production-replies{display:flex;flex-direction:column;gap:18px;padding:12px 10px 20px;min-width:0;color:var(--tc-color-text-primary,#f4f4f5);font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.ming-production-request{align-self:flex-end;max-width:92%;padding:10px 12px;background:var(--tc-color-brand-soft);border-radius:10px}
+.ming-production-request strong{font-size:12px;color:var(--tc-color-brand-text)}
+.ming-production-request summary{cursor:pointer;white-space:normal}
+.ming-production-request details>div{white-space:pre-wrap;margin-top:10px}
+.ming-production-reply{min-width:0}
+.ming-production-reply header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ming-production-reply header strong{font-size:13px;color:var(--tc-color-brand-text)}
+.ming-production-reply header span{font-size:12px;color:var(--tc-color-text-secondary)}
+.ming-production-reply-text{white-space:pre-wrap}
+.ming-production-reply-json{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:12px;line-height:1.65;font-family:Consolas,monospace}
+.ming-production-reply-error{font-size:13px;line-height:1.65;color:var(--tc-color-danger);margin:0}

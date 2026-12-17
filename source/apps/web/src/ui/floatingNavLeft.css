@@ -1,0 +1,116 @@
+.floating-nav.floating-nav--left {
+  position: fixed;
+  inset: 82px auto 24px 14px;
+  z-index: 320;
+  display: grid;
+  align-items: center;
+  grid-template-rows: minmax(0, 1fr);
+  pointer-events: none;
+}
+
+.floating-nav--left .floating-nav-card {
+  width: 56px;
+  max-height: 100%;
+  padding: 8px 6px;
+  overflow: auto;
+  scrollbar-width: thin;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  pointer-events: auto;
+}
+.floating-nav-card:is(:hover,:has(:focus-visible)) {
+  background: var(--tc-color-surface-raised);
+  border-color: var(--tc-color-border-subtle);
+  box-shadow: 0 5px 16px rgb(0 0 0 / 18%);
+}
+.floating-nav-card:not(:hover):not(:has(:focus-visible)) .floating-nav-item svg {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 85%));
+}
+
+.floating-nav-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 5px;
+}
+
+.floating-nav--left .floating-nav-item {
+  position: relative;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--tc-color-toolbar-icon);
+  text-align: center;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.floating-nav--left .floating-nav-item:hover {
+  background: var(--tc-color-surface-inline);
+  color: var(--tc-color-text-primary);
+}
+
+.floating-nav--left .floating-nav-item:is([aria-pressed='true'],[data-primary='true']) {
+  color: var(--tc-color-brand-text);
+}
+.floating-nav-card:is(:hover,:has(:focus-visible)) .floating-nav-item[aria-pressed='true'] {
+  border-color: var(--tc-color-brand-outline);
+  background: var(--tc-color-brand-soft);
+}
+
+.floating-nav--left .floating-nav-item:focus-visible {
+  outline: 2px solid var(--tc-color-brand-focus);
+  outline-offset: -2px;
+}
+
+.floating-nav-divider {
+  width: 26px;
+  height: 1px;
+  margin-block: 3px;
+  background: transparent;
+}
+.floating-nav-card:is(:hover,:has(:focus-visible)) .floating-nav-divider {
+  background: var(--tc-color-border-subtle);
+}
+
+.floating-nav-menu-badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  display: grid;
+  min-width: 14px;
+  height: 14px;
+  place-items: center;
+  padding: 0 3px;
+  border-radius: 99px;
+  background: var(--tc-color-brand);
+  color: var(--tc-color-on-brand);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+@media (max-height: 420px) {
+  .floating-nav.floating-nav--left { bottom: 12px; }
+  .floating-nav-stack { gap: 1px; }
+  .floating-nav-divider { margin-block: 2px; }
+}
+
+@media (max-width: 620px) {
+  /* The floating assistant can cross the left tools when the chat fills a narrow canvas. */
+  body:has(.director-pet-plane--chat-open):not(:has([aria-modal='true'])) .floating-nav.floating-nav--left {
+    z-index: 930;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-nav--left :is(.floating-nav-item,.floating-nav-card) { transition: none; }
+}
+
+.asset-manager-drawer[data-ux-panel] { left:82px; top:84px; bottom:18px; width:min(340px,calc(100vw - 96px)); border-radius:10px; overflow:hidden; }
+.asset-manager-drawer[hidden],.asset-manager-drawer__section[hidden] { display:none; }
+.asset-manager-drawer__section { display:flex; flex-direction:column; flex:1; min-height:0; height:100%; }
+.asset-manager-drawer__title { margin:0; padding:10px 14px; font-size:14px; font-weight:600; border-bottom:1px solid var(--tc-color-border,#34323b); }
