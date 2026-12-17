@@ -109,7 +109,7 @@ export function StandardVideoWorkbench({
           <button
             type="button"
             className="jls-btn-ghost"
-            onClick={() => onOpenProModal('多账号豆包并发排队生视频与批量恢复引擎为镜流 Studio Pro 专属能力。')}
+            onClick={() => onOpenProModal('多账号并发视频引擎（独立隔离多账号自动排队并行出片、大幅压低单集生视频成本与耗时）为镜流 Studio Pro 专属能力。')}
           >
             <IconCrown size={14} color="#8b5cf6" />
             <span>多账号并发引擎 · Pro</span>
